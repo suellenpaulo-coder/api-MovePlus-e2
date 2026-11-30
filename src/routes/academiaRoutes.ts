@@ -9,14 +9,18 @@ import {
 
 const router = Router();
 
+// INJEÇÃO DE DEPENDÊNCIA: INSTANCIA O REPOSITÓRIO E INJETA NO CONTROLLER
 const academiaController = new AcademiaController(criarAcademiaRepository());
 
 // ROTAS DA ACADEMIA
 
+//1° - ROTAS FIXAS E DE BUSCA
 router.get("/", academiaController.listar);
 
+//2° - ROTAS DE BUSCA COM PARÂMETRO DINÂMICO
 router.get("/:id", academiaController.buscar);
 
+//3° - ROTAS DE ESCRITA E REMOÇÃO (ESTÁTICAS E DINÂMICAS)
 router.post(
     "/",
     validarSchema(academiaSchema),
