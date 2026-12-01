@@ -16,6 +16,7 @@ const exerciciosController = new ExerciciosController(criarExercicioRepository()
 
 //1° - ROTAS FIXAS E DE BUSCA
 router.get("/", exerciciosController.listar);
+router.get("/busca", exerciciosController.buscarPorFiltro);
 router.get("/aluno/:alunoId", exerciciosController.listarPorAluno);
 
 //2° - ROTAS DE BUSCA COM PARÂMETRO DINÂMICO

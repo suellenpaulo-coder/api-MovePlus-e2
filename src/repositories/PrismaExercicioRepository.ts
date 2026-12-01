@@ -17,7 +17,17 @@ class PrismaExercicioRepository implements IExercicioRepository {
     }
 
     async buscarPorFiltro(filtros: FiltroExercicioDTO): Promise<any[]> {
-        return await prisma.exercicio.findMany({ where: filtros });
+        const where: {
+            alunoId?: number;
+            name?: { contains: string; mode: "insensitive" };
+            muscleGroup?: { contains: string; mode: "insensitive" };
+        } = {};
+
+        if (filtros.alunoId !== undefined) where.alunoId = filtros.alunoId;
+        if (filtros.name) where.name = { contains: filtros.name, mode: "insensitive" };
+        if (filtros.muscleGroup) where.muscleGroup = { contains: filtros.muscleGroup, mode: "insensitive" };
+
+        return await prisma.exercicio.findMany({ where });
     }
 
     async cadastrar(dados: ExercicioDTO): Promise<any[]> {

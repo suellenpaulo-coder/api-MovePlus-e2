@@ -17,7 +17,15 @@ class PrismaAlunoRepository implements IAlunoRepository {
     }
 
     async buscarPorFiltro(filtros: FiltroAlunoDTO): Promise<any[]> {
-        return await prisma.aluno.findMany({ where: filtros });
+        const where: {
+            id?: number;
+            name?: { contains: string; mode: "insensitive" };
+        } = {};
+
+        if (filtros.id !== undefined) where.id = filtros.id;
+        if (filtros.name) where.name = { contains: filtros.name, mode: "insensitive" };
+
+        return await prisma.aluno.findMany({ where });
     }
 
     async cadastrar(dados: AlunoDTO): Promise<any[]> {

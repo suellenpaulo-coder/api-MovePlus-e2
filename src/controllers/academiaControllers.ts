@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 
 import type {
     AcademiaDTO,
+    FiltroAcademiaDTO,
     IAcademiaRepository
 } from "../repositories/IAcademiaRepository.js";
 
@@ -74,6 +75,29 @@ class AcademiaController {
 
             return res.status(500).json({
                 mensagem: "Erro ao buscar academia."
+            });
+        }
+    }
+
+    // GET - FILTRAR ACADEMIAS POR CRITÉRIOS OPCIONAIS (QUERY STRING)
+    buscarPorFiltro = async (req: Request, res: Response) => {
+        try {
+            const { name, email, cnpj } = req.query;
+
+            const filtro: FiltroAcademiaDTO = {};
+
+            if (name) filtro.name = String(name);
+            if (email) filtro.email = String(email);
+            if (cnpj) filtro.cnpj = String(cnpj);
+
+            const academias = await this.repository.buscarPorFiltro(filtro);
+
+            return res.status(200).json(academias);
+        } catch (error) {
+            console.error(error);
+
+            return res.status(500).json({
+                mensagem: "Erro ao filtrar academias."
             });
         }
     }

@@ -4,6 +4,7 @@ import Aluno from "../models/alunos.js";
 
 import type {
     ExercicioDTO,
+    FiltroExercicioDTO,
     IExercicioRepository
 } from "../repositories/IExercicioRepository.js";
 
@@ -57,6 +58,27 @@ class ExerciciosController {
         } catch (error) {
             return res.status(500).json({
                 mensagem: "Erro ao buscar exercícios do aluno"
+            });
+        }
+    }
+
+    // GET - FILTRAR EXERCÍCIOS POR CRITÉRIOS OPCIONAIS (QUERY STRING)
+    buscarPorFiltro = async (req: Request, res: Response) => {
+        try {
+            const { name, muscleGroup, alunoId } = req.query;
+
+            const filtro: FiltroExercicioDTO = {};
+
+            if (name) filtro.name = String(name);
+            if (muscleGroup) filtro.muscleGroup = String(muscleGroup);
+            if (alunoId) filtro.alunoId = Number(alunoId);
+
+            const exercicios = await this.repository.buscarPorFiltro(filtro);
+
+            return res.status(200).json(exercicios);
+        } catch (error) {
+            return res.status(500).json({
+                mensagem: "Erro ao filtrar exercícios"
             });
         }
     }

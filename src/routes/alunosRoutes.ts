@@ -18,6 +18,8 @@ const alunosController = new AlunosController(criarAlunoRepository());
 //1° - ROTAS FIXAS E DE BUSCA
 router.get("/", alunosController.listar);
 
+router.get("/busca", alunosController.buscarPorFiltro);
+
 //2° - ROTAS DE BUSCA COM PARÂMETRO DINÂMICO
 router.get("/:id", alunosController.buscar);
 
