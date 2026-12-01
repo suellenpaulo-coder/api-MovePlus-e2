@@ -1,4 +1,3 @@
-
 import { Router } from "express";
 import ExerciciosController from "../controllers/exerciciosControllers.js";
 import validarSchema from "../middlewares/validarSchema.js";
@@ -10,16 +9,19 @@ import {
 
 const router = Router();
 
+// INJEÇÃO DE DEPENDÊNCIA: INSTANCIA O REPOSITÓRIO E INJETA NO CONTROLLER
 const exerciciosController = new ExerciciosController(criarExercicioRepository());
 
 // ROTAS DOS EXERCÍCIOS
 
+//1° - ROTAS FIXAS E DE BUSCA
 router.get("/", exerciciosController.listar);
-
 router.get("/aluno/:alunoId", exerciciosController.listarPorAluno);
 
+//2° - ROTAS DE BUSCA COM PARÂMETRO DINÂMICO
 router.get("/:id", exerciciosController.buscar);
 
+//3° - ROTAS DE ESCRITA E REMOÇÃO (ESTÁTICAS E DINÂMICAS)
 router.post(
     "/",
     validarSchema(exercicioSchema),
@@ -31,13 +33,3 @@ router.put(
     validarSchema(exercicioSchema),
     exerciciosController.atualizar
 );
-
-router.patch(
-    "/:id",
-    validarSchema(exercicioAtualizacaoSchema),
-    exerciciosController.atualizarParcialmente
-);
-
-router.delete("/:id", exerciciosController.deletar);
-
-export default router;

@@ -20,7 +20,7 @@ app.get("/", (req, res) => {
     return res.status(200).send("MovePlus funcionando!");
 });
 
-// ROTA DA DOCUMENTAÇÃO INTERATIVA (SWAGGER)
+// DOCUMENTAÇÃO SWAGGER
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // REGISTRANDO AS ROTAS
