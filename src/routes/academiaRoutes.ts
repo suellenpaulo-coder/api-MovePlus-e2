@@ -17,6 +17,8 @@ const academiaController = new AcademiaController(criarAcademiaRepository());
 //1° - ROTAS FIXAS E DE BUSCA
 router.get("/", academiaController.listar);
 
+router.get("/busca", academiaController.buscarPorFiltro);
+
 //2° - ROTAS DE BUSCA COM PARÂMETRO DINÂMICO
 router.get("/:id", academiaController.buscar);
 

@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 
 import type {
     AlunoDTO,
+    FiltroAlunoDTO,
     IAlunoRepository
 } from "../repositories/IAlunoRepository.js";
 
@@ -50,6 +51,25 @@ class AlunosController {
         } catch (error) {
             return res.status(500).json({
                 mensagem: "Erro ao buscar aluno"
+            });
+        }
+    }
+
+    // GET - FILTRAR ALUNOS POR CRITÉRIOS OPCIONAIS (QUERY STRING)
+    buscarPorFiltro = async (req: Request, res: Response) => {
+        try {
+            const { name } = req.query;
+
+            const filtro: FiltroAlunoDTO = {};
+
+            if (name) filtro.name = String(name);
+
+            const alunos = await this.repository.buscarPorFiltro(filtro);
+
+            return res.status(200).json(alunos);
+        } catch (error) {
+            return res.status(500).json({
+                mensagem: "Erro ao filtrar alunos"
             });
         }
     }
