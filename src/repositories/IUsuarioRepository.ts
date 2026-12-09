@@ -22,6 +22,8 @@ export interface IUsuarioRepository {
 
     buscarPorId(id: string): Promise<UsuarioDTO | null>;
 
+    buscarPorEmail(email: string): Promise<UsuarioDTO | null>;
+
     buscarPorFiltro(
         filtros: FiltroUsuarioDTO
     ): Promise<UsuarioDTO[]>;

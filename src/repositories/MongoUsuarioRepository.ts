@@ -22,6 +22,14 @@ export default class MongoUsuarioRepository implements IUsuarioRepository {
         return usuario as UsuarioDTO | null;
     }
 
+    async buscarPorEmail(email: string): Promise<UsuarioDTO | null> {
+        const usuario = await Usuario.findOne({
+            email: email.trim().toLowerCase()
+        }).lean();
+
+        return usuario as UsuarioDTO | null;
+    }
+
     async buscarPorFiltro(
         filtros: FiltroUsuarioDTO
     ): Promise<UsuarioDTO[]> {

@@ -6,6 +6,7 @@ import swaggerUi from "swagger-ui-express";
 import academiaRoutes from "./routes/academiaRoutes.js";
 import alunosRoutes from "./routes/alunosRoutes.js";
 import exerciciosRoutes from "./routes/exerciciosRoutes.js";
+import authRoutes from "./routes/authRoute.js";
 
 // IMPORTANDO A DOCUMENTAÇÃO
 import { swaggerDocument } from "./docs/swagger.js";
@@ -25,7 +26,13 @@ app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // REGISTRANDO AS ROTAS
 app.use("/academias", academiaRoutes);
+
+console.log("REGISTRANDO ROTAS DE ALUNOS");
 app.use("/alunos", alunosRoutes);
+
 app.use("/exercicios", exerciciosRoutes);
+
+// ROTAS DE AUTENTICAÇÃO
+app.use("/", authRoutes);
 
 export default app;

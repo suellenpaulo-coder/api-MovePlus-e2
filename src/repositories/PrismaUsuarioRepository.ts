@@ -20,6 +20,14 @@ export default class PrismaUsuarioRepository implements IUsuarioRepository {
         });
     }
 
+    async buscarPorEmail(email: string): Promise<UsuarioDTO | null> {
+        return await prisma.usuario.findUnique({
+            where: {
+                email: email.trim().toLowerCase()
+            }
+        });
+    }
+
     async buscarPorFiltro(
         filtros: FiltroUsuarioDTO
     ): Promise<UsuarioDTO[]> {
