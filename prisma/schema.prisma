@@ -9,7 +9,7 @@ datasource db {
 }
 
 model Academia {
-  id           Int      @id
+  id           Int      @id @default(autoincrement())
   name         String
   plans        String
   activities   String
@@ -27,14 +27,14 @@ model Academia {
 }
 
 model Aluno {
-  id        Int      @id
+  id        Int      @id @default(autoincrement())
   name      String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
 model Exercicio {
-  id          Int      @id
+  id          Int      @id @default(autoincrement())
   alunoId     Int
   name        String
   muscleGroup String

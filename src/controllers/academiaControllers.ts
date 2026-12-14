@@ -123,15 +123,6 @@ class AcademiaController {
                 }
             }
 
-            const academias = await this.repository.listar();
-
-            const maiorId = academias.reduce(
-                (maior, academia) => Math.max(maior, academia.id),
-                0
-            );
-
-            const novoId = maiorId + 1;
-
             const dadosPermitidos = Object.fromEntries(
                 Object.entries(dados).filter(([campo]) =>
                     camposAcademia.includes(
@@ -140,10 +131,8 @@ class AcademiaController {
                 )
             );
 
-            const novaAcademia: AcademiaDTO = {
-                ...dadosPermitidos,
-                id: novoId
-            } as AcademiaDTO;
+            // O ID É GERADO AUTOMATICAMENTE PELO BANCO DE DADOS
+            const novaAcademia: AcademiaDTO = dadosPermitidos as unknown as AcademiaDTO;
 
             const resultado = await this.repository.cadastrar(novaAcademia);
 

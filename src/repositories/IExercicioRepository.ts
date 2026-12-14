@@ -1,6 +1,6 @@
 
 export interface ExercicioDTO {
-    id: number;
+    id?: number;
     alunoId: number;
     name: string;
     muscleGroup: string;

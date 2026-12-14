@@ -1,13 +1,12 @@
 import mongoose, { Schema, type InferSchemaType } from "mongoose";
+import { proximoId } from "./counter.js";
 
 // DEFINIÇÃO DO SCHEMA MAPEANDO OS CAMPOS
 const AcademiaSchema = new Schema(
     {
         id: {
             type: Number,
-            required: true,
-            unique: true,
-            default: 1
+            unique: true
         },
         name: {
             type: String,
@@ -72,9 +71,17 @@ const AcademiaSchema = new Schema(
     },
     {
         versionKey: false,
-        timestamps: true
+        timestamps: true,
+        id: false
     }
 );
+
+// GERA O ID SEQUENCIAL AUTOMATICAMENTE ANTES DE SALVAR UMA NOVA ACADEMIA
+AcademiaSchema.pre("validate", async function () {
+    if (this.isNew && this.id === undefined) {
+        this.id = await proximoId("academia");
+    }
+});
 
 // EXTRAÇÃO AUTOMÁTICA DO TIPO
 export type IAcademia = InferSchemaType<typeof AcademiaSchema>;

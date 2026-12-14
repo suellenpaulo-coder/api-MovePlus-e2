@@ -3,8 +3,6 @@ import { z } from "zod";
 
 // VALIDAÇÃO DOS DADOS DA ACADEMIA
 export const academiaSchema = z.object({
-    id: z.coerce.number().int().positive().optional(),
-
     name: z.string()
         .trim()
         .min(1, "O nome da academia é obrigatório"),
