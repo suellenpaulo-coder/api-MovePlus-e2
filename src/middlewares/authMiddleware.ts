@@ -1,14 +1,22 @@
 
 import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
+import type { JwtPayload } from "jsonwebtoken";
+
+// AMPLIA A TIPAGEM DO REQUEST DO EXPRESS PARA INCLUIR O ID DO USUÁRIO AUTENTICADO
+declare global {
+    namespace Express {
+        interface Request {
+            userId?: string;
+        }
+    }
+}
 
 export function authMiddleware(
     req: Request,
     res: Response,
     next: NextFunction
 ) {
-    console.log("AUTH MIDDLEWARE EXECUTADO");
-
     const authHeader = req.headers.authorization;
 
     if (!authHeader) {
@@ -34,7 +42,16 @@ export function authMiddleware(
     }
 
     try {
-        jwt.verify(token, secret);
+        const decoded = jwt.verify(token, secret) as JwtPayload | string;
+
+        if (typeof decoded === "string" || !decoded.sub) {
+            return res.status(401).json({
+                message: "Token inválido."
+            });
+        }
+
+        // DISPONIBILIZA O ID DO USUÁRIO AUTENTICADO PARA OS CONTROLLERS SEGUINTES
+        req.userId = decoded.sub;
 
         return next();
 
