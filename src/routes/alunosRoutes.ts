@@ -9,6 +9,7 @@ import {
     alunoSchema,
     alunoAtualizacaoSchema
 } from "../validators/alunosValidator.js";
+import { authMiddleware } from "../middlewares/authMiddleware.js";
 
 const router = Router();
 
@@ -26,22 +27,25 @@ router.get("/:id", alunosController.buscar);
 
 router.post(
     "/",
+    authMiddleware,
     validarSchema(alunoSchema),
     alunosController.cadastrar
 );
 
 router.put(
     "/:id",
+    authMiddleware,
     validarSchema(alunoSchema),
     alunosController.atualizar
 );
 
 router.patch(
     "/:id",
+    authMiddleware,
     validarSchema(alunoAtualizacaoSchema),
     alunosController.atualizarParcialmente
 );
 
-router.delete("/:id", alunosController.deletar);
+router.delete("/:id", authMiddleware, alunosController.deletar);
 
 export default router;
