@@ -1,5 +1,5 @@
 
-import type { Request, Response } from "express";
+import type { Request, Response, NextFunction } from "express";
 
 import type {
     AcademiaDTO,
@@ -31,22 +31,18 @@ class AcademiaController {
     }
 
     // GET - LISTAR TODAS AS ACADEMIAS
-    listar = async (req: Request, res: Response) => {
+    listar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const academias = await this.repository.listar();
 
             return res.status(200).json(academias);
         } catch (error) {
-            console.error(error);
-
-            return res.status(500).json({
-                mensagem: "Erro ao consultar academias."
-            });
+            return next(error);
         }
     }
 
     // GET - BUSCAR ACADEMIA PELO ID
-    buscar = async (req: Request, res: Response) => {
+    buscar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { id } = req.params;
             const numeroId = Number(id);
@@ -71,16 +67,12 @@ class AcademiaController {
 
             return res.status(200).json(academia);
         } catch (error) {
-            console.error(error);
-
-            return res.status(500).json({
-                mensagem: "Erro ao buscar academia."
-            });
+            return next(error);
         }
     }
 
     // GET - FILTRAR ACADEMIAS POR CRITÉRIOS OPCIONAIS (QUERY STRING)
-    buscarPorFiltro = async (req: Request, res: Response) => {
+    buscarPorFiltro = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { name, email, cnpj } = req.query;
 
@@ -94,16 +86,12 @@ class AcademiaController {
 
             return res.status(200).json(academias);
         } catch (error) {
-            console.error(error);
-
-            return res.status(500).json({
-                mensagem: "Erro ao filtrar academias."
-            });
+            return next(error);
         }
     }
 
     // POST - CADASTRAR ACADEMIA
-    cadastrar = async (req: Request, res: Response) => {
+    cadastrar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dados = req.body;
 
@@ -141,16 +129,12 @@ class AcademiaController {
                 academia: resultado[0]
             });
         } catch (error) {
-            console.error(error);
-
-            return res.status(500).json({
-                mensagem: "Erro ao cadastrar academia."
-            });
+            return next(error);
         }
     }
 
     // PUT - ATUALIZAR TODOS OS DADOS DA ACADEMIA
-    atualizar = async (req: Request, res: Response) => {
+    atualizar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { id } = req.params;
             const numeroId = Number(id);
@@ -206,16 +190,12 @@ class AcademiaController {
                 academia: resultado[0]
             });
         } catch (error) {
-            console.error(error);
-
-            return res.status(500).json({
-                mensagem: "Erro ao atualizar academia."
-            });
+            return next(error);
         }
     }
 
     // PATCH - ATUALIZAR PARCIALMENTE A ACADEMIA
-    atualizarParcialmente = async (req: Request, res: Response) => {
+    atualizarParcialmente = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { id } = req.params;
             const numeroId = Number(id);
@@ -266,16 +246,12 @@ class AcademiaController {
                 academia: academiaAtualizada[0]
             });
         } catch (error) {
-            console.error(error);
-
-            return res.status(500).json({
-                mensagem: "Erro ao atualizar academia."
-            });
+            return next(error);
         }
     }
 
     // DELETE - EXCLUIR ACADEMIA
-    deletar = async (req: Request, res: Response) => {
+    deletar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { id } = req.params;
             const numeroId = Number(id);
@@ -302,11 +278,7 @@ class AcademiaController {
                 mensagem: "Academia excluída com sucesso!"
             });
         } catch (error) {
-            console.error(error);
-
-            return res.status(500).json({
-                mensagem: "Erro ao excluir academia."
-            });
+            return next(error);
         }
     }
 }

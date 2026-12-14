@@ -1,5 +1,5 @@
 
-import type { Request, Response } from "express";
+import type { Request, Response, NextFunction } from "express";
 
 import type {
     AlunoDTO,
@@ -16,20 +16,18 @@ class AlunosController {
     }
 
     // GET - LISTAR TODOS OS ALUNOS
-    listar = async (req: Request, res: Response) => {
+    listar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const listaAlunos = await this.repository.listar();
 
             return res.status(200).json(listaAlunos);
         } catch (error) {
-            return res.status(500).json({
-                mensagem: "Erro ao buscar alunos"
-            });
+            return next(error);
         }
     }
 
     // GET - BUSCAR UM ÚNICO ALUNO PELO ID
-    buscar = async (req: Request, res: Response) => {
+    buscar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { id } = req.params;
 
@@ -49,14 +47,12 @@ class AlunosController {
 
             return res.status(200).json(aluno);
         } catch (error) {
-            return res.status(500).json({
-                mensagem: "Erro ao buscar aluno"
-            });
+            return next(error);
         }
     }
 
     // GET - FILTRAR ALUNOS POR CRITÉRIOS OPCIONAIS (QUERY STRING)
-    buscarPorFiltro = async (req: Request, res: Response) => {
+    buscarPorFiltro = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { name } = req.query;
 
@@ -68,14 +64,12 @@ class AlunosController {
 
             return res.status(200).json(alunos);
         } catch (error) {
-            return res.status(500).json({
-                mensagem: "Erro ao filtrar alunos"
-            });
+            return next(error);
         }
     }
 
     // POST - CADASTRAR ALUNO
-    cadastrar = async (req: Request, res: Response) => {
+    cadastrar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { name } = req.body;
 
@@ -92,14 +86,12 @@ class AlunosController {
 
             return res.status(201).json(novoAluno[0]);
         } catch (error) {
-            return res.status(400).json({
-                mensagem: "Erro ao cadastrar aluno"
-            });
+            return next(error);
         }
     }
 
     // PUT - ATUALIZAR ALUNO COMPLETAMENTE
-    atualizar = async (req: Request, res: Response) => {
+    atualizar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { id } = req.params;
             const { name } = req.body;
@@ -131,14 +123,12 @@ class AlunosController {
 
             return res.status(200).json(aluno[0]);
         } catch (error) {
-            return res.status(400).json({
-                mensagem: "Erro ao atualizar aluno"
-            });
+            return next(error);
         }
     }
 
     // PATCH - ATUALIZAR PARCIALMENTE UM ALUNO
-    atualizarParcialmente = async (req: Request, res: Response) => {
+    atualizarParcialmente = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { id } = req.params;
             const { name } = req.body;
@@ -167,14 +157,12 @@ class AlunosController {
 
             return res.status(200).json(aluno[0]);
         } catch (error) {
-            return res.status(400).json({
-                mensagem: "Erro ao atualizar aluno"
-            });
+            return next(error);
         }
     }
 
     // DELETE - DELETAR ALUNO
-    deletar = async (req: Request, res: Response) => {
+    deletar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { id } = req.params;
 
@@ -196,9 +184,7 @@ class AlunosController {
                 mensagem: "Aluno deletado com sucesso"
             });
         } catch (error) {
-            return res.status(500).json({
-                mensagem: "Erro ao deletar aluno"
-            });
+            return next(error);
         }
     }
 }
