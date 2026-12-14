@@ -9,6 +9,7 @@ export interface ExercicioDTO {
     repetitions: number;
     weight?: number;
     notes?: string;
+    userId?: string;
 }
 
 export interface FiltroExercicioDTO {
