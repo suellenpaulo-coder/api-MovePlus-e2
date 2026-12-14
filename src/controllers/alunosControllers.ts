@@ -77,18 +77,16 @@ class AlunosController {
     // POST - CADASTRAR ALUNO
     cadastrar = async (req: Request, res: Response) => {
         try {
-            const { id, name } = req.body;
+            const { name } = req.body;
 
-            if (id === undefined || !name) {
+            if (!name) {
                 return res.status(400).json({
-                    mensagem: "Informe o ID e o nome do aluno"
+                    mensagem: "Informe o nome do aluno"
                 });
             }
 
-            const dados: AlunoDTO = {
-                id: Number(id),
-                name
-            };
+            // O ID É GERADO AUTOMATICAMENTE PELO BANCO DE DADOS
+            const dados: AlunoDTO = { name };
 
             const novoAluno = await this.repository.cadastrar(dados);
 

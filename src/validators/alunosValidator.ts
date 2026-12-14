@@ -3,8 +3,6 @@ import { z } from "zod";
 
 // VALIDAÇÃO DOS DADOS DO ALUNO
 export const alunoSchema = z.object({
-    id: z.coerce.number().int().positive().optional(),
-
     name: z.string()
         .trim()
         .min(3, "O nome deve ter pelo menos 3 caracteres")

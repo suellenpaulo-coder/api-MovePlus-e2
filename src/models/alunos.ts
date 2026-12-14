@@ -1,11 +1,11 @@
 import mongoose, { Schema, type InferSchemaType } from "mongoose";
+import { proximoId } from "./counter.js";
 
 // DEFINIÇÃO DO SCHEMA MAPEANDO OS CAMPOS
 const alunoSchema = new Schema(
     {
         id: {
             type: Number,
-            required: true,
             unique: true
         },
         name: {
@@ -17,9 +17,17 @@ const alunoSchema = new Schema(
     },
     {
         versionKey: false,
-        timestamps: true
+        timestamps: true,
+        id: false
     }
 );
+
+// GERA O ID SEQUENCIAL AUTOMATICAMENTE ANTES DE SALVAR UM NOVO ALUNO
+alunoSchema.pre("validate", async function () {
+    if (this.isNew && this.id === undefined) {
+        this.id = await proximoId("aluno");
+    }
+});
 
 // EXTRAÇÃO AUTOMÁTICA DO TIPO
 export type InterfaceAluno = InferSchemaType<typeof alunoSchema>;

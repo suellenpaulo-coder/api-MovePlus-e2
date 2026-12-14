@@ -1,6 +1,6 @@
 
 export interface AlunoDTO {
-    id: number;
+    id?: number;
     name: string;
 }
 

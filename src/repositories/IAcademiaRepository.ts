@@ -1,6 +1,6 @@
 
 export interface AcademiaDTO {
-    id: number;
+    id?: number;
     name: string;
     plans: string;
     activities: string;

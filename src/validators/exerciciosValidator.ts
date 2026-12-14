@@ -3,8 +3,6 @@ import { z } from "zod";
 
 // VALIDAÇÃO DOS DADOS DO EXERCÍCIO
 export const exercicioSchema = z.object({
-    id: z.coerce.number().int().positive().optional(),
-
     alunoId: z.coerce.number()
         .int()
         .positive("O ID do aluno deve ser positivo"),
