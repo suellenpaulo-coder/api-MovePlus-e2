@@ -1,19 +1,21 @@
 
 import type { Request, Response } from "express";
-import Aluno from "../models/alunos.js";
 
 import type {
     ExercicioDTO,
     FiltroExercicioDTO,
     IExercicioRepository
 } from "../repositories/IExercicioRepository.js";
+import type { IAlunoRepository } from "../repositories/IAlunoRepository.js";
 
 class ExerciciosController {
 
     private repository: IExercicioRepository;
+    private alunoRepository: IAlunoRepository;
 
-    constructor(repository: IExercicioRepository) {
+    constructor(repository: IExercicioRepository, alunoRepository: IAlunoRepository) {
         this.repository = repository;
+        this.alunoRepository = alunoRepository;
     }
 
     // GET - LISTAR TODOS OS EXERCÍCIOS
@@ -40,9 +42,7 @@ class ExerciciosController {
                 });
             }
 
-            const aluno = await Aluno.findOne({
-                id: Number(alunoId)
-            });
+            const aluno = await this.alunoRepository.buscarPorId(alunoId);
 
             if (!aluno) {
                 return res.status(404).json({
@@ -114,7 +114,6 @@ class ExerciciosController {
     cadastrar = async (req: Request, res: Response) => {
         try {
             const {
-                id,
                 alunoId,
                 name,
                 muscleGroup,
@@ -125,9 +124,7 @@ class ExerciciosController {
                 notes
             } = req.body;
 
-            const aluno = await Aluno.findOne({
-                id: Number(alunoId)
-            });
+            const aluno = await this.alunoRepository.buscarPorId(String(alunoId));
 
             if (!aluno) {
                 return res.status(404).json({
@@ -135,8 +132,8 @@ class ExerciciosController {
                 });
             }
 
+            // O ID É GERADO AUTOMATICAMENTE PELO BANCO DE DADOS
             const dados: ExercicioDTO = {
-                id: Number(id),
                 alunoId: Number(alunoId),
                 name,
                 muscleGroup,
@@ -183,9 +180,7 @@ class ExerciciosController {
                 });
             }
 
-            const aluno = await Aluno.findOne({
-                id: Number(dados.alunoId)
-            });
+            const aluno = await this.alunoRepository.buscarPorId(String(dados.alunoId));
 
             if (!aluno) {
                 return res.status(404).json({
@@ -267,9 +262,9 @@ class ExerciciosController {
             }
 
             if (atualizacoes.alunoId !== undefined) {
-                const aluno = await Aluno.findOne({
-                    id: Number(atualizacoes.alunoId)
-                });
+                const aluno = await this.alunoRepository.buscarPorId(
+                    String(atualizacoes.alunoId)
+                );
 
                 if (!aluno) {
                     return res.status(404).json({
