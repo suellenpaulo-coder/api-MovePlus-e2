@@ -10,6 +10,9 @@ import {
     exercicioAtualizacaoSchema
 } from "../validators/exerciciosValidator.js";
 
+// 
+import { authMiddleware } from "../middlewares/authMiddleware.js";
+
 const router = Router();
 
 // INJEÇÃO DE DEPENDÊNCIA

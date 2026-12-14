@@ -45,13 +45,17 @@ model Exercicio {
   notes       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  userId String? @default(dbgenerated("NULLIF(current_setting('app.current_user_id', true), '')"))
+  user   Usuario? @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Usuario {
-  id        String   @id @default(uuid())
-  nome      String
-  email     String   @unique
-  senha     String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id         String      @id @default(uuid())
+  nome       String
+  email      String      @unique
+  senha      String
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  exercicios Exercicio[]
 }
