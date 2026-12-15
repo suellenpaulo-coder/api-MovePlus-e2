@@ -12,7 +12,7 @@ import authRoutes from "./routes/authRoute.js";
 import { swaggerDocument } from "./docs/swagger.js";
 
 // IMPORTANDO O MIDDLEWARE GLOBAL DE ERROS
-import { errorHandler } from "./middlewares/errorHandler.js";
+import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 
 const app = express();
 
@@ -39,9 +39,7 @@ app.use("/exercicios", exerciciosRoutes);
 app.use("/", authRoutes);
 
 // ROTA NÃO ENCONTRADA (QUALQUER REQUISIÇÃO QUE NÃO BATEU EM NENHUMA ROTA ACIMA)
-app.use((req, res) => {
-    res.status(404).json({ mensagem: "Rota não encontrada." });
-});
+app.use(notFoundHandler);
 
 // MIDDLEWARE GLOBAL DE ERROS (SEMPRE POR ÚLTIMO)
 app.use(errorHandler);

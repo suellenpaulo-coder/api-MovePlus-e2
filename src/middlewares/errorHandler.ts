@@ -10,11 +10,17 @@ function tratarErroPrisma(
     switch (erro.code) {
         case "P2025":
             return { status: 404, mensagem: "Registro não encontrado." };
-        case "P2002":
+        case "P2002": {
+            const alvo = erro.meta?.target;
+            const campo = Array.isArray(alvo) ? alvo.join(", ") : alvo;
+
             return {
                 status: 409,
-                mensagem: "Já existe um registro com esse valor único."
+                mensagem: campo
+                    ? `Já existe um registro cadastrado com este valor de campo: ${campo}.`
+                    : "Já existe um registro com esse valor único."
             };
+        }
         case "P2003":
             return { status: 400, mensagem: "Referência inválida." };
         default:
@@ -23,6 +29,12 @@ function tratarErroPrisma(
                 mensagem: "Erro ao processar a operação no banco de dados."
             };
     }
+}
+
+// ROTA NÃO ENCONTRADA: ENCAMINHA PARA O MESMO MIDDLEWARE GLOBAL DE ERROS,
+// EM VEZ DE RESPONDER DIRETO, PARA MANTER UM ÚNICO PONTO DE FORMATAÇÃO DE ERRO
+export function notFoundHandler(req: Request, res: Response, next: NextFunction) {
+    next(new AppError(404, `Rota não encontrada: ${req.method} ${req.originalUrl}`));
 }
 
 // MIDDLEWARE GLOBAL DE TRATAMENTO DE ERROS (SEMPRE REGISTRADO POR ÚLTIMO NO APP.TS)
