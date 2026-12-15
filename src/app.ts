@@ -11,6 +11,9 @@ import authRoutes from "./routes/authRoute.js";
 // IMPORTANDO A DOCUMENTAÇÃO
 import { swaggerDocument } from "./docs/swagger.js";
 
+// IMPORTANDO O MIDDLEWARE GLOBAL DE ERROS
+import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
+
 const app = express();
 
 // MIDDLEWARE PARA RECEBER JSON
@@ -34,5 +37,11 @@ app.use("/exercicios", exerciciosRoutes);
 
 // ROTAS DE AUTENTICAÇÃO
 app.use("/", authRoutes);
+
+// ROTA NÃO ENCONTRADA (QUALQUER REQUISIÇÃO QUE NÃO BATEU EM NENHUMA ROTA ACIMA)
+app.use(notFoundHandler);
+
+// MIDDLEWARE GLOBAL DE ERROS (SEMPRE POR ÚLTIMO)
+app.use(errorHandler);
 
 export default app;
