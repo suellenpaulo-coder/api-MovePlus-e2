@@ -44,4 +44,7 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+.env
+node_modules/
+dist/
 /src/generated/prisma
