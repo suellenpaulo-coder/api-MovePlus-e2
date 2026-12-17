@@ -23,7 +23,7 @@ export default class MongoUsuarioRepository implements IUsuarioRepository {
     }
 
     async buscarPorEmail(email: string): Promise<UsuarioDTO | null> {
-        const usuario = await Usuario.findOne({
+        const usuario = await (Usuario as any).findOne({
             email: email.trim().toLowerCase()
         }).lean();
 

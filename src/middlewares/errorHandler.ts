@@ -10,6 +10,7 @@ function tratarErroPrisma(
     switch (erro.code) {
         case "P2025":
             return { status: 404, mensagem: "Registro não encontrado." };
+
         case "P2002": {
             const alvo = erro.meta?.target;
             const campo = Array.isArray(alvo) ? alvo.join(", ") : alvo;
@@ -21,8 +22,10 @@ function tratarErroPrisma(
                     : "Já existe um registro com esse valor único."
             };
         }
+
         case "P2003":
             return { status: 400, mensagem: "Referência inválida." };
+
         default:
             return {
                 status: 400,

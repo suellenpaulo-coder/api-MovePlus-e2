@@ -1,6 +1,8 @@
 
 import express from "express";
 import swaggerUi from "swagger-ui-express";
+import cors from "cors";
+import helmet from "helmet";
 
 // IMPORTANDO AS ROTAS
 import academiaRoutes from "./routes/academiaRoutes.js";
@@ -11,10 +13,19 @@ import authRoutes from "./routes/authRoute.js";
 // IMPORTANDO A DOCUMENTAÇÃO
 import { swaggerDocument } from "./docs/swagger.js";
 
-// IMPORTANDO O MIDDLEWARE GLOBAL DE ERROS
-import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
+// IMPORTANDO OS MIDDLEWARES DE ERRO
+import {
+    notFoundHandler,
+    errorHandler
+} from "./middlewares/errorHandler.js";
 
 const app = express();
+
+// PROTEÇÃO DOS CABEÇALHOS HTTP COM HELMET
+app.use(helmet());
+
+// CONFIGURAÇÃO DO CORS
+app.use(cors());
 
 // MIDDLEWARE PARA RECEBER JSON
 app.use(express.json());
@@ -30,7 +41,6 @@ app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 // REGISTRANDO AS ROTAS
 app.use("/academias", academiaRoutes);
 
-console.log("REGISTRANDO ROTAS DE ALUNOS");
 app.use("/alunos", alunosRoutes);
 
 app.use("/exercicios", exerciciosRoutes);
@@ -38,10 +48,10 @@ app.use("/exercicios", exerciciosRoutes);
 // ROTAS DE AUTENTICAÇÃO
 app.use("/", authRoutes);
 
-// ROTA NÃO ENCONTRADA (QUALQUER REQUISIÇÃO QUE NÃO BATEU EM NENHUMA ROTA ACIMA)
+// TRATAMENTO DE ROTAS NÃO ENCONTRADAS
 app.use(notFoundHandler);
 
-// MIDDLEWARE GLOBAL DE ERROS (SEMPRE POR ÚLTIMO)
+// TRATAMENTO GLOBAL DE ERROS (SEMPRE POR ÚLTIMO)
 app.use(errorHandler);
 
 export default app;
