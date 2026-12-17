@@ -5,7 +5,10 @@ import { z } from "zod";
 export const alunoSchema = z.object({
     name: z.string()
         .trim()
-        .min(3, "O nome deve ter pelo menos 3 caracteres")
+        .min(3, "O nome deve ter pelo menos 3 caracteres"),
+
+    usuarioId: z.string()
+        .uuid("usuarioId inválido")
 });
 
 

@@ -2,6 +2,7 @@
 export interface AlunoDTO {
     id?: number;
     name: string;
+    usuarioId: string;
 }
 
 export interface FiltroAlunoDTO {

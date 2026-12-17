@@ -46,7 +46,10 @@ export const academiaSchema = z.object({
 
     capacity: z.coerce.number()
         .int()
-        .positive("A capacidade deve ser positiva")
+        .positive("A capacidade deve ser positiva"),
+
+    usuarioId: z.string()
+        .uuid("usuarioId inválido")
 });
 
 export const academiaAtualizacaoSchema = academiaSchema

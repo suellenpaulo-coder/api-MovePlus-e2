@@ -24,6 +24,9 @@ model Academia {
   capacity     Int
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  usuarioId String
+  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
 }
 
 model Aluno {
@@ -31,6 +34,9 @@ model Aluno {
   name      String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  usuarioId String  @unique
+  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
 }
 
 model Exercicio {
@@ -58,4 +64,6 @@ model Usuario {
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
   exercicios Exercicio[]
+  academias  Academia[]
+  aluno      Aluno?
 }

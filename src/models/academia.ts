@@ -67,6 +67,10 @@ const AcademiaSchema = new Schema(
             type: Number,
             required: true,
             min: 1
+        },
+        usuarioId: {
+            type: String,
+            required: true
         }
     },
     {

@@ -13,6 +13,11 @@ const alunoSchema = new Schema(
             required: true,
             trim: true,
             minlength: 3
+        },
+        usuarioId: {
+            type: String,
+            required: true,
+            unique: true
         }
     },
     {
