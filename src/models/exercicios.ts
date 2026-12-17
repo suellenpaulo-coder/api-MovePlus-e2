@@ -46,6 +46,11 @@ const exercicioSchema = new Schema(
             type: String,
             required: false,
             trim: true
+        },
+        // DONO DO EXERCÍCIO (ID DO USUÁRIO AUTENTICADO QUE O CADASTROU)
+        userId: {
+            type: String,
+            required: false
         }
     },
     {

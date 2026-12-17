@@ -51,7 +51,7 @@ app.use("/", authRoutes);
 // TRATAMENTO DE ROTAS NÃO ENCONTRADAS
 app.use(notFoundHandler);
 
-// TRATAMENTO GLOBAL DE ERROS
+// TRATAMENTO GLOBAL DE ERROS (SEMPRE POR ÚLTIMO)
 app.use(errorHandler);
 
 export default app;

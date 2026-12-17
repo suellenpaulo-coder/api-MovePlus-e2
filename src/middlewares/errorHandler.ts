@@ -1,19 +1,15 @@
-
 import type { Request, Response, NextFunction } from "express";
 import { ZodError } from "zod";
 import { Prisma } from "../generated/prisma/client.js";
 import { AppError } from "../errors/appErrors.js";
 
-// TRADUZ ERROS DO PRISMA PARA RESPOSTAS HTTP
+// TRADUZ UM CÓDIGO DE ERRO CONHECIDO DO PRISMA PARA UMA RESPOSTA HTTP PADRONIZADA
 function tratarErroPrisma(
     erro: Prisma.PrismaClientKnownRequestError
 ): { status: number; mensagem: string } {
     switch (erro.code) {
         case "P2025":
-            return {
-                status: 404,
-                mensagem: "Registro não encontrado."
-            };
+            return { status: 404, mensagem: "Registro não encontrado." };
 
         case "P2002": {
             const alvo = erro.meta?.target;
@@ -28,10 +24,7 @@ function tratarErroPrisma(
         }
 
         case "P2003":
-            return {
-                status: 400,
-                mensagem: "Referência inválida."
-            };
+            return { status: 400, mensagem: "Referência inválida." };
 
         default:
             return {
@@ -41,21 +34,13 @@ function tratarErroPrisma(
     }
 }
 
-// TRATAMENTO DE ROTAS NÃO ENCONTRADAS
-export function notFoundHandler(
-    req: Request,
-    res: Response,
-    next: NextFunction
-) {
-    next(
-        new AppError(
-            404,
-            `Rota não encontrada: ${req.method} ${req.originalUrl}`
-        )
-    );
+// ROTA NÃO ENCONTRADA: ENCAMINHA PARA O MESMO MIDDLEWARE GLOBAL DE ERROS,
+// EM VEZ DE RESPONDER DIRETO, PARA MANTER UM ÚNICO PONTO DE FORMATAÇÃO DE ERRO
+export function notFoundHandler(req: Request, res: Response, next: NextFunction) {
+    next(new AppError(404, `Rota não encontrada: ${req.method} ${req.originalUrl}`));
 }
 
-// MIDDLEWARE GLOBAL DE TRATAMENTO DE ERROS
+// MIDDLEWARE GLOBAL DE TRATAMENTO DE ERROS (SEMPRE REGISTRADO POR ÚLTIMO NO APP.TS)
 export function errorHandler(
     err: unknown,
     req: Request,
@@ -67,9 +52,7 @@ export function errorHandler(
     }
 
     if (err instanceof AppError) {
-        return res.status(err.statusCode).json({
-            mensagem: err.message
-        });
+        return res.status(err.statusCode).json({ mensagem: err.message });
     }
 
     if (err instanceof ZodError) {
@@ -84,10 +67,7 @@ export function errorHandler(
 
     if (err instanceof Prisma.PrismaClientKnownRequestError) {
         const { status, mensagem } = tratarErroPrisma(err);
-
-        return res.status(status).json({
-            mensagem
-        });
+        return res.status(status).json({ mensagem });
     }
 
     if (err instanceof Prisma.PrismaClientValidationError) {

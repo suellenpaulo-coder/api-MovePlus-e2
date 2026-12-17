@@ -1,5 +1,5 @@
 
-import type { Request, Response } from "express";
+import type { Request, Response, NextFunction } from "express";
 
 import type {
     ExercicioDTO,
@@ -7,6 +7,7 @@ import type {
     IExercicioRepository
 } from "../repositories/IExercicioRepository.js";
 import type { IAlunoRepository } from "../repositories/IAlunoRepository.js";
+import { AppError } from "../errors/appErrors.js";
 
 class ExerciciosController {
 
@@ -18,21 +19,38 @@ class ExerciciosController {
         this.alunoRepository = alunoRepository;
     }
 
+    // GARANTE QUE O EXERCÍCIO EXISTE E PERTENCE AO USUÁRIO AUTENTICADO
+    // (EXERCÍCIOS SEM DONO REGISTRADO, DE ANTES DESSA REGRA, NÃO SÃO BLOQUEADOS)
+    private async garantirPermissao(id: string, userId: string | undefined) {
+        const exercicio = await this.repository.buscarPorId(id);
+
+        if (!exercicio) {
+            throw new AppError(404, "Exercício não encontrado");
+        }
+
+        if (exercicio.userId && exercicio.userId !== userId) {
+            throw new AppError(
+                403,
+                "Você não tem permissão para alterar este exercício."
+            );
+        }
+
+        return exercicio;
+    }
+
     // GET - LISTAR TODOS OS EXERCÍCIOS
-    listar = async (req: Request, res: Response) => {
+    listar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const listaExercicios = await this.repository.listar();
 
             return res.status(200).json(listaExercicios);
         } catch (error) {
-            return res.status(500).json({
-                mensagem: "Erro ao buscar exercícios"
-            });
+            return next(error);
         }
     }
 
     // GET - LISTAR EXERCÍCIOS DE UM ALUNO
-    listarPorAluno = async (req: Request, res: Response) => {
+    listarPorAluno = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { alunoId } = req.params;
 
@@ -56,14 +74,12 @@ class ExerciciosController {
 
             return res.status(200).json(exercicios);
         } catch (error) {
-            return res.status(500).json({
-                mensagem: "Erro ao buscar exercícios do aluno"
-            });
+            return next(error);
         }
     }
 
     // GET - FILTRAR EXERCÍCIOS POR CRITÉRIOS OPCIONAIS (QUERY STRING)
-    buscarPorFiltro = async (req: Request, res: Response) => {
+    buscarPorFiltro = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { name, muscleGroup, alunoId } = req.query;
 
@@ -77,14 +93,12 @@ class ExerciciosController {
 
             return res.status(200).json(exercicios);
         } catch (error) {
-            return res.status(500).json({
-                mensagem: "Erro ao filtrar exercícios"
-            });
+            return next(error);
         }
     }
 
     // GET - BUSCAR EXERCÍCIO PELO ID
-    buscar = async (req: Request, res: Response) => {
+    buscar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { id } = req.params;
 
@@ -104,14 +118,12 @@ class ExerciciosController {
 
             return res.status(200).json(exercicio);
         } catch (error) {
-            return res.status(500).json({
-                mensagem: "Erro ao buscar exercício"
-            });
+            return next(error);
         }
     }
 
     // POST - REGISTRAR EXERCÍCIO
-    cadastrar = async (req: Request, res: Response) => {
+    cadastrar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const {
                 alunoId,
@@ -132,7 +144,8 @@ class ExerciciosController {
                 });
             }
 
-            // O ID É GERADO AUTOMATICAMENTE PELO BANCO DE DADOS
+            // O ID É GERADO AUTOMATICAMENTE PELO BANCO DE DADOS, E O DONO
+            // DO EXERCÍCIO É SEMPRE O USUÁRIO AUTENTICADO (NUNCA O CORPO DA REQUISIÇÃO)
             const dados: ExercicioDTO = {
                 alunoId: Number(alunoId),
                 name,
@@ -140,6 +153,7 @@ class ExerciciosController {
                 date: date ? new Date(date) : new Date(),
                 sets: Number(sets),
                 repetitions: Number(repetitions),
+                ...(req.userId !== undefined ? { userId: req.userId } : {}),
                 ...(weight !== undefined && weight !== null
                     ? { weight: Number(weight) }
                     : {}),
@@ -150,14 +164,12 @@ class ExerciciosController {
 
             return res.status(201).json(novoExercicio[0]);
         } catch (error) {
-            return res.status(400).json({
-                mensagem: "Erro ao registrar exercício"
-            });
+            return next(error);
         }
     }
 
     // PUT - ATUALIZAR EXERCÍCIO COMPLETAMENTE
-    atualizar = async (req: Request, res: Response) => {
+    atualizar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { id } = req.params;
             const dados = req.body;
@@ -179,6 +191,8 @@ class ExerciciosController {
                     mensagem: "Informe os dados obrigatórios do exercício"
                 });
             }
+
+            await this.garantirPermissao(id, req.userId);
 
             const aluno = await this.alunoRepository.buscarPorId(String(dados.alunoId));
 
@@ -217,16 +231,15 @@ class ExerciciosController {
 
             return res.status(200).json(exercicio[0]);
         } catch (error) {
-            return res.status(400).json({
-                mensagem: "Erro ao atualizar exercício"
-            });
+            return next(error);
         }
     }
 
     // PATCH - ATUALIZAR EXERCÍCIO PARCIALMENTE
     atualizarParcialmente = async (
         req: Request,
-        res: Response
+        res: Response,
+        next: NextFunction
     ) => {
         try {
             const { id } = req.params;
@@ -237,6 +250,8 @@ class ExerciciosController {
                     mensagem: "ID do exercício inválido"
                 });
             }
+
+            await this.garantirPermissao(id, req.userId);
 
             const camposPermitidos = [
                 "alunoId",
@@ -304,14 +319,12 @@ class ExerciciosController {
 
             return res.status(200).json(exercicio[0]);
         } catch (error) {
-            return res.status(400).json({
-                mensagem: "Erro ao atualizar exercício"
-            });
+            return next(error);
         }
     }
 
     // DELETE - DELETAR EXERCÍCIO
-    deletar = async (req: Request, res: Response) => {
+    deletar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { id } = req.params;
 
@@ -320,6 +333,8 @@ class ExerciciosController {
                     mensagem: "ID do exercício inválido"
                 });
             }
+
+            await this.garantirPermissao(id, req.userId);
 
             const deletado = await this.repository.deletar(id);
 
@@ -333,9 +348,7 @@ class ExerciciosController {
                 mensagem: "Exercício deletado com sucesso"
             });
         } catch (error) {
-            return res.status(500).json({
-                mensagem: "Erro ao deletar exercício"
-            });
+            return next(error);
         }
     }
 }

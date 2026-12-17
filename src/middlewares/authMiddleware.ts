@@ -2,6 +2,7 @@
 import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import type { JwtPayload } from "jsonwebtoken";
+import { rlsStorage } from "../config/prismaClient.js";
 
 // AMPLIA A TIPAGEM DO REQUEST DO EXPRESS PARA INCLUIR O ID DO USUÁRIO AUTENTICADO
 declare global {
@@ -53,7 +54,9 @@ export function authMiddleware(
         // DISPONIBILIZA O ID DO USUÁRIO AUTENTICADO PARA OS CONTROLLERS SEGUINTES
         req.userId = decoded.sub;
 
-        return next();
+        // PROPAGA O ID DO USUÁRIO PELO CONTEXTO ASSÍNCRONO DA REQUISIÇÃO, PARA QUE
+        // O RLS DO POSTGRES (EM PRISMACLIENT.TS) CONSIGA USAR ESSE VALOR NAS CONSULTAS
+        return rlsStorage.run(decoded.sub, () => next());
 
     } catch {
         return res.status(401).json({
