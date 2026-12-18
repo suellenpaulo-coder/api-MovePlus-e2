@@ -19,7 +19,7 @@
     --cor-superficie-alta: rgba(5, 10, 18, 0.95);
     --cor-borda: rgba(0, 224, 255, 0.45);
     --cor-grade: rgba(0, 170, 200, 0.12);
-    --cor-fundo-escuro-fixo: rgba(0, 4, 8, 0.9);
+    --cor-fundo-escuro-fixo: #000408;
 
     --cor-primaria: #00d4ff;
     --cor-primaria-forte: #37e4ff;
@@ -124,9 +124,14 @@ a {
 .carregando,
 .vazio {
     text-shadow:
-        0 0 1px var(--cor-fundo-escuro-fixo),
-        0 0 2px var(--cor-fundo-escuro-fixo),
-        0 0 6px var(--cor-fundo-escuro-fixo),
+        1px 0 0 var(--cor-fundo-escuro-fixo),
+        -1px 0 0 var(--cor-fundo-escuro-fixo),
+        0 1px 0 var(--cor-fundo-escuro-fixo),
+        0 -1px 0 var(--cor-fundo-escuro-fixo),
+        1px 1px 0 var(--cor-fundo-escuro-fixo),
+        -1px 1px 0 var(--cor-fundo-escuro-fixo),
+        1px -1px 0 var(--cor-fundo-escuro-fixo),
+        -1px -1px 0 var(--cor-fundo-escuro-fixo),
         0 0 6px var(--cor-fundo-escuro-fixo);
 }
 
