@@ -118,17 +118,16 @@ a {
 /* TEXTO QUE FICA SOLTO DIRETO SOBRE O FUNDO (FORA DE CARDS/BOTÕES) GANHA UM HALO
    ESCURO FIXO, PARA CONTINUAR LEGÍVEL MESMO QUANDO O FUNDO VIRA CLARO
    (SÓ O FUNDO MUDA DE TEMA; A COR DO TEXTO EM SI PERMANECE A MESMA). */
-.topo-titulo,
-.topo-valor,
 .secao-titulo h2,
 .marca-sub,
 .link-sutil,
 .carregando,
 .vazio {
     text-shadow:
-        0 0 4px var(--cor-fundo-escuro-fixo),
-        0 0 4px var(--cor-fundo-escuro-fixo),
-        0 1px 2px var(--cor-fundo-escuro-fixo);
+        0 0 1px var(--cor-fundo-escuro-fixo),
+        0 0 2px var(--cor-fundo-escuro-fixo),
+        0 0 6px var(--cor-fundo-escuro-fixo),
+        0 0 6px var(--cor-fundo-escuro-fixo);
 }
 
 /* CAMADA DE SCANLINES (ESTILO MONITOR CRT), FIXA SOBRE TODA A TELA */
