@@ -33,7 +33,9 @@ export default function Cadastro() {
             <div className="conteudo-auth">
                 <div className="marca">
                     <p className="marca-nome">
-                        Move<span>Plus</span>
+                        <span className="glitch" data-text="MovePlus">
+                            Move<span>Plus</span>
+                        </span>
                     </p>
                     <p className="marca-sub">Crie sua conta para começar</p>
                 </div>

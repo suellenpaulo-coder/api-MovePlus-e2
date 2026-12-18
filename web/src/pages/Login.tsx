@@ -32,7 +32,9 @@ export default function Login() {
             <div className="conteudo-auth">
                 <div className="marca">
                     <p className="marca-nome">
-                        Move<span>Plus</span>
+                        <span className="glitch" data-text="MovePlus">
+                            Move<span>Plus</span>
+                        </span>
                     </p>
                     <p className="marca-sub">Entre para continuar seu treino</p>
                 </div>

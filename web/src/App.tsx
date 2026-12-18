@@ -12,6 +12,7 @@ export default function App() {
     return (
         <ThemeProvider>
             <AuthProvider>
+                <div className="scanlines" aria-hidden="true" />
                 <BrowserRouter>
                     <Routes>
                         <Route path="/login" element={<Login />} />
