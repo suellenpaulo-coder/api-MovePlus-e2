@@ -1,0 +1,220 @@
+/* SÓ O FUNDO DA PÁGINA (E O MATIZ DA GRADE SOBRE ELE) MUDA ENTRE OS TEMAS.
+   CARDS, BOTÕES, BORDAS E TEXTO SÃO FIXOS, IGUAIS NOS DOIS MODOS. */
+[data-theme="dark"] {
+    --cor-fundo: #05070c;
+    --cor-fundo-wash-1: rgba(0, 212, 255, 0.22);
+    --cor-fundo-wash-2: rgba(43, 255, 140, 0.18);
+}
+
+[data-theme="light"] {
+    --cor-fundo: #e9ecef;
+    --cor-fundo-wash-1: transparent;
+    --cor-fundo-wash-2: transparent;
+}
+
+:root {
+    --cor-texto: #d9f5ff;
+    --cor-texto-fraco: #6f93a8;
+    --cor-superficie: rgba(10, 16, 26, 0.85);
+    --cor-superficie-alta: rgba(5, 10, 18, 0.95);
+    --cor-borda: rgba(0, 224, 255, 0.45);
+    --cor-grade: rgba(0, 170, 200, 0.12);
+    --cor-fundo-escuro-fixo: #000408;
+
+    --cor-primaria: #00d4ff;
+    --cor-primaria-forte: #37e4ff;
+    --cor-primaria-fraca: rgba(0, 212, 255, 0.14);
+
+    --cor-sucesso: #2bff8c;
+    --cor-sucesso-fraca: rgba(43, 255, 140, 0.14);
+
+    --cor-perigo: #ff3b5c;
+    --cor-perigo-fraca: rgba(255, 59, 92, 0.14);
+
+    --cor-texto-invertido: #021019;
+
+    --chanfro: 14px;
+    --chanfro-pequeno: 9px;
+    --corte: polygon(
+        var(--chanfro) 0,
+        100% 0,
+        100% calc(100% - var(--chanfro)),
+        calc(100% - var(--chanfro)) 100%,
+        0 100%,
+        0 var(--chanfro)
+    );
+    --corte-pequeno: polygon(
+        var(--chanfro-pequeno) 0,
+        100% 0,
+        100% calc(100% - var(--chanfro-pequeno)),
+        calc(100% - var(--chanfro-pequeno)) 100%,
+        0 100%,
+        0 var(--chanfro-pequeno)
+    );
+
+    --fonte: "Rajdhani", "Share Tech Mono", system-ui, sans-serif;
+    --fonte-titulo: "Orbitron", var(--fonte);
+    --fonte-mono: "Share Tech Mono", "Consolas", monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background:
+        repeating-linear-gradient(
+            0deg,
+            var(--cor-grade) 0px,
+            var(--cor-grade) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        linear-gradient(var(--cor-grade) 1px, transparent 1px) 0 0 / 100% 28px,
+        linear-gradient(90deg, var(--cor-grade) 1px, transparent 1px) 0 0 / 28px 100%,
+        linear-gradient(
+            135deg,
+            var(--cor-fundo-wash-1) 0%,
+            var(--cor-fundo-wash-1) 38%,
+            var(--cor-fundo-wash-2) 62%,
+            var(--cor-fundo-wash-2) 100%
+        ),
+        var(--cor-fundo);
+    background-attachment: fixed;
+    color: var(--cor-texto);
+    font-family: var(--fonte);
+    font-weight: 500;
+    min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+button {
+    font-family: inherit;
+}
+
+input,
+select,
+textarea {
+    font-family: var(--fonte-mono);
+}
+
+a {
+    color: inherit;
+}
+
+/* TEXTO QUE FICA SOLTO DIRETO SOBRE O FUNDO (FORA DE CARDS/BOTÕES) GANHA UM HALO
+   ESCURO FIXO, PARA CONTINUAR LEGÍVEL MESMO QUANDO O FUNDO VIRA CLARO
+   (SÓ O FUNDO MUDA DE TEMA; A COR DO TEXTO EM SI PERMANECE A MESMA). */
+.secao-titulo h2,
+.marca-sub,
+.link-sutil,
+.carregando,
+.vazio {
+    text-shadow:
+        1px 0 0 var(--cor-fundo-escuro-fixo),
+        -1px 0 0 var(--cor-fundo-escuro-fixo),
+        0 1px 0 var(--cor-fundo-escuro-fixo),
+        0 -1px 0 var(--cor-fundo-escuro-fixo),
+        1px 1px 0 var(--cor-fundo-escuro-fixo),
+        -1px 1px 0 var(--cor-fundo-escuro-fixo),
+        1px -1px 0 var(--cor-fundo-escuro-fixo),
+        -1px -1px 0 var(--cor-fundo-escuro-fixo),
+        0 0 6px var(--cor-fundo-escuro-fixo);
+}
+
+/* CAMADA DE SCANLINES (ESTILO MONITOR CRT), FIXA SOBRE TODA A TELA */
+.scanlines {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.22) 0px,
+        rgba(0, 0, 0, 0.22) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    mix-blend-mode: overlay;
+    opacity: 0.65;
+}
+
+/* TÍTULOS/TEXTOS COM EFEITO GLITCH (DUAS CAMADAS DESALINHADAS EM CIANO/VERDE) */
+.glitch {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    overflow: hidden;
+    color: inherit;
+}
+
+.glitch::before {
+    color: var(--cor-primaria-forte);
+    clip-path: inset(0 0 55% 0);
+    animation: glitch-1 5s infinite steps(1);
+}
+
+.glitch::after {
+    color: var(--cor-sucesso);
+    clip-path: inset(55% 0 0 0);
+    animation: glitch-2 5s infinite steps(1);
+}
+
+@keyframes glitch-1 {
+    0%, 92%, 100% { transform: translate(0, 0); opacity: 0; }
+    93% { transform: translate(-3px, -2px); opacity: 0.9; }
+    95% { transform: translate(3px, 2px); opacity: 0.9; }
+    97% { transform: translate(-2px, 0); opacity: 0.9; }
+}
+
+@keyframes glitch-2 {
+    0%, 90%, 100% { transform: translate(0, 0); opacity: 0; }
+    91% { transform: translate(3px, 2px); opacity: 0.9; }
+    94% { transform: translate(-3px, -2px); opacity: 0.9; }
+    96% { transform: translate(2px, 0); opacity: 0.9; }
+}
+
+/* WRAPPER DE ÍCONE COM GLITCH (3 CÓPIAS SOBREPOSTAS: BASE + CIANO + VERDE) */
+.icone-glitch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icone-glitch .camada {
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: screen;
+}
+
+.icone-glitch .camada-azul {
+    color: var(--cor-primaria-forte);
+    animation: glitch-1 4.5s infinite steps(1);
+}
+
+.icone-glitch .camada-verde {
+    color: var(--cor-sucesso);
+    animation: glitch-2 4.5s infinite steps(1);
+}
