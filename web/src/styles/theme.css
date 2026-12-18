@@ -1,28 +1,26 @@
+/* SÓ O FUNDO DA PÁGINA (E O MATIZ DA GRADE SOBRE ELE) MUDA ENTRE OS TEMAS.
+   CARDS, BOTÕES, BORDAS E TEXTO SÃO FIXOS, IGUAIS NOS DOIS MODOS. */
 [data-theme="dark"] {
     --cor-fundo: #05070c;
+    --cor-fundo-wash-1: rgba(0, 212, 255, 0.22);
+    --cor-fundo-wash-2: rgba(43, 255, 140, 0.18);
+}
+
+[data-theme="light"] {
+    --cor-fundo: #e9ecef;
+    --cor-fundo-wash-1: transparent;
+    --cor-fundo-wash-2: transparent;
+}
+
+:root {
     --cor-texto: #d9f5ff;
     --cor-texto-fraco: #6f93a8;
     --cor-superficie: rgba(10, 16, 26, 0.85);
     --cor-superficie-alta: rgba(5, 10, 18, 0.95);
     --cor-borda: rgba(0, 224, 255, 0.45);
-    --cor-fundo-wash-1: rgba(0, 212, 255, 0.22);
-    --cor-fundo-wash-2: rgba(43, 255, 140, 0.18);
-    --cor-grade: rgba(0, 212, 255, 0.07);
-}
+    --cor-grade: rgba(0, 170, 200, 0.12);
+    --cor-fundo-escuro-fixo: rgba(0, 4, 8, 0.9);
 
-[data-theme="light"] {
-    --cor-fundo: #e9edf1;
-    --cor-texto: #061018;
-    --cor-texto-fraco: #3d5566;
-    --cor-superficie: rgba(255, 255, 255, 0.88);
-    --cor-superficie-alta: rgba(255, 255, 255, 0.98);
-    --cor-borda: rgba(0, 120, 160, 0.45);
-    --cor-fundo-wash-1: rgba(0, 170, 220, 0.16);
-    --cor-fundo-wash-2: rgba(20, 200, 120, 0.14);
-    --cor-grade: rgba(0, 120, 160, 0.09);
-}
-
-:root {
     --cor-primaria: #00d4ff;
     --cor-primaria-forte: #37e4ff;
     --cor-primaria-fraca: rgba(0, 212, 255, 0.14);
@@ -115,6 +113,22 @@ textarea {
 
 a {
     color: inherit;
+}
+
+/* TEXTO QUE FICA SOLTO DIRETO SOBRE O FUNDO (FORA DE CARDS/BOTÕES) GANHA UM HALO
+   ESCURO FIXO, PARA CONTINUAR LEGÍVEL MESMO QUANDO O FUNDO VIRA CLARO
+   (SÓ O FUNDO MUDA DE TEMA; A COR DO TEXTO EM SI PERMANECE A MESMA). */
+.topo-titulo,
+.topo-valor,
+.secao-titulo h2,
+.marca-sub,
+.link-sutil,
+.carregando,
+.vazio {
+    text-shadow:
+        0 0 4px var(--cor-fundo-escuro-fixo),
+        0 0 4px var(--cor-fundo-escuro-fixo),
+        0 1px 2px var(--cor-fundo-escuro-fixo);
 }
 
 /* CAMADA DE SCANLINES (ESTILO MONITOR CRT), FIXA SOBRE TODA A TELA */
