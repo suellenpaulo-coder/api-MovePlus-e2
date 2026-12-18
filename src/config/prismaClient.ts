@@ -6,8 +6,11 @@ import { AsyncLocalStorage } from "node:async_hooks";
 
 export const rlsStorage = new AsyncLocalStorage<string>();
 
+// DATABASE_URL (role dona) é usada só pelo Prisma Migrate para aplicar migrations;
+// as queries da aplicação em runtime usam RUNTIME_DATABASE_URL, uma role sem BYPASSRLS,
+// para que as políticas de RLS do Postgres tenham efeito de verdade.
 const pool = new pg.Pool({
-    connectionString: process.env.DATABASE_URL
+    connectionString: process.env.RUNTIME_DATABASE_URL || process.env.DATABASE_URL
 });
 
 const adapter = new PrismaPg(pool);
