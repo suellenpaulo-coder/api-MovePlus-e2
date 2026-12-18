@@ -4,12 +4,15 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
 import type { IUsuarioRepository } from "../repositories/IUsuarioRepository.js";
+import type { IAlunoRepository } from "../repositories/IAlunoRepository.js";
 
 export class AuthController {
     private usuarioRepository: IUsuarioRepository;
+    private alunoRepository: IAlunoRepository;
 
-    constructor(usuarioRepository: IUsuarioRepository) {
+    constructor(usuarioRepository: IUsuarioRepository, alunoRepository: IAlunoRepository) {
         this.usuarioRepository = usuarioRepository;
+        this.alunoRepository = alunoRepository;
     }
 
     // CADASTRO DE USUÁRIO
@@ -62,6 +65,12 @@ export class AuthController {
             });
 
             const novoUsuario = usuariosCriados[0]!;
+
+            // O USUÁRIO NASCE TAMBÉM COMO ALUNO, PARA JÁ CONSEGUIR MONTAR TREINOS
+            await this.alunoRepository.cadastrar({
+                name: novoUsuario.nome,
+                usuarioId: novoUsuario.id
+            });
 
             return res.status(201).json({
                 message: "Usuário cadastrado com sucesso.",
