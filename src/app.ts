@@ -8,6 +8,8 @@ import helmet from "helmet";
 import academiaRoutes from "./routes/academiaRoutes.js";
 import alunosRoutes from "./routes/alunosRoutes.js";
 import exerciciosRoutes from "./routes/exerciciosRoutes.js";
+import treinoRoutes from "./routes/treinoRoutes.js";
+import assinaturaRoutes from "./routes/assinaturaRoutes.js";
 import authRoutes from "./routes/authRoute.js";
 
 // IMPORTANDO A DOCUMENTAÇÃO
@@ -44,6 +46,10 @@ app.use("/academias", academiaRoutes);
 app.use("/alunos", alunosRoutes);
 
 app.use("/exercicios", exerciciosRoutes);
+
+app.use("/treinos", treinoRoutes);
+
+app.use("/assinaturas", assinaturaRoutes);
 
 // ROTAS DE AUTENTICAÇÃO
 app.use("/", authRoutes);

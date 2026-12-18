@@ -20,10 +20,12 @@ class PrismaAlunoRepository implements IAlunoRepository {
         const where: {
             id?: number;
             name?: { contains: string; mode: "insensitive" };
+            usuarioId?: string;
         } = {};
 
         if (filtros.id !== undefined) where.id = filtros.id;
         if (filtros.name) where.name = { contains: filtros.name, mode: "insensitive" };
+        if (filtros.usuarioId) where.usuarioId = filtros.usuarioId;
 
         return await prisma.aluno.findMany({ where });
     }

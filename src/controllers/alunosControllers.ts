@@ -71,7 +71,7 @@ class AlunosController {
     // POST - CADASTRAR ALUNO
     cadastrar = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const { name } = req.body;
+            const { name, usuarioId } = req.body;
 
             if (!name) {
                 return res.status(400).json({
@@ -79,8 +79,14 @@ class AlunosController {
                 });
             }
 
+            if (!usuarioId) {
+                return res.status(400).json({
+                    mensagem: "Informe o usuarioId do aluno"
+                });
+            }
+
             // O ID É GERADO AUTOMATICAMENTE PELO BANCO DE DADOS
-            const dados: AlunoDTO = { name };
+            const dados: AlunoDTO = { name, usuarioId };
 
             const novoAluno = await this.repository.cadastrar(dados);
 
@@ -94,7 +100,7 @@ class AlunosController {
     atualizar = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { id } = req.params;
-            const { name } = req.body;
+            const { name, usuarioId } = req.body;
 
             if (typeof id !== "string") {
                 return res.status(400).json({
@@ -108,9 +114,16 @@ class AlunosController {
                 });
             }
 
+            if (!usuarioId) {
+                return res.status(400).json({
+                    mensagem: "Informe o usuarioId do aluno"
+                });
+            }
+
             const dados: AlunoDTO = {
                 id: Number(id),
-                name
+                name,
+                usuarioId
             };
 
             const aluno = await this.repository.atualizar(id, dados);

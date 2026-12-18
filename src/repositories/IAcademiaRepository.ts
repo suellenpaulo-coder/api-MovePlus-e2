@@ -13,6 +13,7 @@ export interface AcademiaDTO {
     isActive: boolean;
     modalities: string[];
     capacity: number;
+    usuarioId: string;
 }
 
 export interface FiltroAcademiaDTO {

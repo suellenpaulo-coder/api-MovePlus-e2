@@ -19,7 +19,8 @@ const camposAcademia = [
     "openingHours",
     "isActive",
     "modalities",
-    "capacity"
+    "capacity",
+    "usuarioId"
 ] as const;
 
 class AcademiaController {

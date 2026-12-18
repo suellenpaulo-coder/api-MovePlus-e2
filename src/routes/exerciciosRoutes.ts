@@ -3,10 +3,7 @@ import { Router } from "express";
 import ExerciciosController from "../controllers/exerciciosControllers.js";
 import validarSchema from "../middlewares/validarSchema.js";
 
-import {
-    criarExercicioRepository,
-    criarAlunoRepository
-} from "../repositories/RepositoryFactory.js";
+import { criarExercicioRepository } from "../repositories/RepositoryFactory.js";
 
 import {
     exercicioSchema,
@@ -19,14 +16,12 @@ const router = Router();
 
 // INJEÇÃO DE DEPENDÊNCIA
 const exerciciosController = new ExerciciosController(
-    criarExercicioRepository(),
-    criarAlunoRepository()
+    criarExercicioRepository()
 );
 
-// ROTAS DE CONSULTA
+// ROTAS DE CONSULTA (CATÁLOGO ABERTO PARA QUALQUER UM VER)
 router.get("/", exerciciosController.listar);
 router.get("/busca", exerciciosController.buscarPorFiltro);
-router.get("/aluno/:alunoId", exerciciosController.listarPorAluno);
 router.get("/:id", exerciciosController.buscar);
 
 // ROTA DE CADASTRO (PROTEGIDA POR AUTENTICAÇÃO)
