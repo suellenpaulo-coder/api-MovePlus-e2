@@ -3,9 +3,9 @@ export const swaggerDocument = {
     openapi: "3.0.0",
 
     info: {
-        title: "API de Academias",
+        title: "API MovePlus",
         version: "1.0.0",
-        description: "Documentação da API para gerenciamento de academias, incluindo cadastro, consulta, atualização e exclusão."
+        description: "Documentação da API MovePlus para gerenciamento de academias, alunos, exercícios e autenticação de usuários."
     },
 
     servers: [
@@ -19,6 +19,18 @@ export const swaggerDocument = {
         {
             name: "Academias",
             description: "Rotas para gerenciamento de academias"
+        },
+        {
+            name: "Alunos",
+            description: "Rotas para consulta e gerenciamento de alunos"
+        },
+        {
+            name: "Exercícios",
+            description: "Rotas para consulta e gerenciamento de exercícios"
+        },
+        {
+            name: "Autenticação",
+            description: "Cadastro de usuários e autenticação por token JWT"
         }
     ],
 
@@ -392,11 +404,640 @@ export const swaggerDocument = {
                     }
                 }
             }
-        }
+        },
+
+        "/alunos": {
+            get: {
+                tags: ["Alunos"],
+                summary: "Listar alunos",
+                description: "Retorna todos os alunos cadastrados.",
+                responses: {
+                    "200": {
+                        description: "Lista de alunos retornada com sucesso",
+                        content: {
+                            "application/json": {
+                                schema: {
+                                    type: "array",
+                                    items: { $ref: "#/components/schemas/Aluno" }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            post: {
+                tags: ["Alunos"],
+                summary: "Cadastrar aluno",
+                description: "Cadastra um aluno. Requer autenticação por token JWT.",
+                security: [{ bearerAuth: [] }],
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            schema: { $ref: "#/components/schemas/AlunoInput" },
+                            example: { name: "Maria Eduarda" }
+                        }
+                    }
+                },
+                responses: {
+                    "201": {
+                        description: "Aluno cadastrado com sucesso",
+                        content: {
+                            "application/json": {
+                                schema: { $ref: "#/components/schemas/Aluno" }
+                            }
+                        }
+                    },
+                    "400": { description: "Dados inválidos" },
+                    "401": { $ref: "#/components/responses/Unauthorized" }
+                }
+            }
+        },
+
+        "/alunos/busca": {
+            get: {
+                tags: ["Alunos"],
+                summary: "Buscar alunos por nome",
+                parameters: [
+                    {
+                        name: "name",
+                        in: "query",
+                        required: false,
+                        description: "Nome ou parte do nome do aluno",
+                        schema: { type: "string", example: "Maria" }
+                    }
+                ],
+                responses: {
+                    "200": {
+                        description: "Alunos encontrados",
+                        content: {
+                            "application/json": {
+                                schema: {
+                                    type: "array",
+                                    items: { $ref: "#/components/schemas/Aluno" }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+
+        "/alunos/{id}": {
+            get: {
+                tags: ["Alunos"],
+                summary: "Buscar aluno pelo ID",
+                parameters: [
+                    {
+                        name: "id",
+                        in: "path",
+                        required: true,
+                        schema: { type: "string", example: "1" }
+                    }
+                ],
+                responses: {
+                    "200": {
+                        description: "Aluno encontrado",
+                        content: {
+                            "application/json": {
+                                schema: { $ref: "#/components/schemas/Aluno" }
+                            }
+                        }
+                    },
+                    "404": { description: "Aluno não encontrado" }
+                }
+            },
+            put: {
+                tags: ["Alunos"],
+                summary: "Atualizar aluno",
+                description: "Atualiza os dados do aluno. Requer autenticação JWT.",
+                security: [{ bearerAuth: [] }],
+                parameters: [
+                    {
+                        name: "id",
+                        in: "path",
+                        required: true,
+                        schema: { type: "string", example: "1" }
+                    }
+                ],
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            schema: { $ref: "#/components/schemas/AlunoInput" }
+                        }
+                    }
+                },
+                responses: {
+                    "200": {
+                        description: "Aluno atualizado",
+                        content: {
+                            "application/json": {
+                                schema: { $ref: "#/components/schemas/Aluno" }
+                            }
+                        }
+                    },
+                    "400": { description: "Dados inválidos" },
+                    "401": { $ref: "#/components/responses/Unauthorized" },
+                    "404": { description: "Aluno não encontrado" }
+                }
+            },
+            patch: {
+                tags: ["Alunos"],
+                summary: "Atualizar aluno parcialmente",
+                description: "Atualiza o nome do aluno. Requer autenticação JWT.",
+                security: [{ bearerAuth: [] }],
+                parameters: [
+                    {
+                        name: "id",
+                        in: "path",
+                        required: true,
+                        schema: { type: "string", example: "1" }
+                    }
+                ],
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            schema: { $ref: "#/components/schemas/AlunoInput" },
+                            example: { name: "Maria Eduarda Santos" }
+                        }
+                    }
+                },
+                responses: {
+                    "200": {
+                        description: "Aluno atualizado",
+                        content: {
+                            "application/json": {
+                                schema: { $ref: "#/components/schemas/Aluno" }
+                            }
+                        }
+                    },
+                    "400": { description: "Dados inválidos" },
+                    "401": { $ref: "#/components/responses/Unauthorized" },
+                    "404": { description: "Aluno não encontrado" }
+                }
+            },
+            delete: {
+                tags: ["Alunos"],
+                summary: "Excluir aluno",
+                description: "Remove um aluno. Requer autenticação JWT.",
+                security: [{ bearerAuth: [] }],
+                parameters: [
+                    {
+                        name: "id",
+                        in: "path",
+                        required: true,
+                        schema: { type: "string", example: "1" }
+                    }
+                ],
+                responses: {
+                    "200": { description: "Aluno excluído com sucesso" },
+                    "401": { $ref: "#/components/responses/Unauthorized" },
+                    "404": { description: "Aluno não encontrado" }
+                }
+            }
+        },
+
+        "/exercicios": {
+            get: {
+                tags: ["Exercícios"],
+                summary: "Listar exercícios",
+                description: "Retorna os exercícios cadastrados.",
+                responses: {
+                    "200": {
+                        description: "Lista de exercícios",
+                        content: {
+                            "application/json": {
+                                schema: {
+                                    type: "array",
+                                    items: { $ref: "#/components/schemas/Exercicio" }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            post: {
+                tags: ["Exercícios"],
+                summary: "Cadastrar exercício",
+                description: "Cadastra um exercício para um aluno existente. Requer autenticação JWT.",
+                security: [{ bearerAuth: [] }],
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            schema: { $ref: "#/components/schemas/ExercicioInput" },
+                            example: {
+                                alunoId: 1,
+                                name: "Supino reto",
+                                muscleGroup: "Peitoral",
+                                sets: 3,
+                                repetitions: 12,
+                                weight: 20,
+                                notes: "Execução controlada"
+                            }
+                        }
+                    }
+                },
+                responses: {
+                    "201": {
+                        description: "Exercício cadastrado",
+                        content: {
+                            "application/json": {
+                                schema: { $ref: "#/components/schemas/Exercicio" }
+                            }
+                        }
+                    },
+                    "400": { description: "Dados inválidos" },
+                    "401": { $ref: "#/components/responses/Unauthorized" },
+                    "404": { description: "Aluno não encontrado" }
+                }
+            }
+        },
+
+        "/exercicios/busca": {
+            get: {
+                tags: ["Exercícios"],
+                summary: "Buscar exercícios por filtros",
+                parameters: [
+                    {
+                        name: "name",
+                        in: "query",
+                        required: false,
+                        schema: { type: "string", example: "Supino" }
+                    },
+                    {
+                        name: "muscleGroup",
+                        in: "query",
+                        required: false,
+                        schema: { type: "string", example: "Peitoral" }
+                    },
+                    {
+                        name: "alunoId",
+                        in: "query",
+                        required: false,
+                        schema: { type: "integer", example: 1 }
+                    }
+                ],
+                responses: {
+                    "200": {
+                        description: "Exercícios encontrados",
+                        content: {
+                            "application/json": {
+                                schema: {
+                                    type: "array",
+                                    items: { $ref: "#/components/schemas/Exercicio" }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+
+        "/exercicios/aluno/{alunoId}": {
+            get: {
+                tags: ["Exercícios"],
+                summary: "Listar exercícios de um aluno",
+                parameters: [
+                    {
+                        name: "alunoId",
+                        in: "path",
+                        required: true,
+                        schema: { type: "integer", example: 1 }
+                    }
+                ],
+                responses: {
+                    "200": {
+                        description: "Exercícios do aluno",
+                        content: {
+                            "application/json": {
+                                schema: {
+                                    type: "array",
+                                    items: { $ref: "#/components/schemas/Exercicio" }
+                                }
+                            }
+                        }
+                    },
+                    "404": { description: "Aluno não encontrado" }
+                }
+            }
+        },
+
+        "/exercicios/{id}": {
+            get: {
+                tags: ["Exercícios"],
+                summary: "Buscar exercício pelo ID",
+                parameters: [
+                    {
+                        name: "id",
+                        in: "path",
+                        required: true,
+                        schema: { type: "string", example: "1" }
+                    }
+                ],
+                responses: {
+                    "200": {
+                        description: "Exercício encontrado",
+                        content: {
+                            "application/json": {
+                                schema: { $ref: "#/components/schemas/Exercicio" }
+                            }
+                        }
+                    },
+                    "404": { description: "Exercício não encontrado" }
+                }
+            },
+            put: {
+                tags: ["Exercícios"],
+                summary: "Atualizar exercício completamente",
+                description: "Atualiza os dados do exercício. Requer JWT e permissão sobre o exercício.",
+                security: [{ bearerAuth: [] }],
+                parameters: [
+                    {
+                        name: "id",
+                        in: "path",
+                        required: true,
+                        schema: { type: "string", example: "1" }
+                    }
+                ],
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            schema: { $ref: "#/components/schemas/ExercicioInput" }
+                        }
+                    }
+                },
+                responses: {
+                    "200": {
+                        description: "Exercício atualizado",
+                        content: {
+                            "application/json": {
+                                schema: { $ref: "#/components/schemas/Exercicio" }
+                            }
+                        }
+                    },
+                    "401": { $ref: "#/components/responses/Unauthorized" },
+                    "403": { description: "Usuário sem permissão para alterar este exercício" },
+                    "404": { description: "Exercício ou aluno não encontrado" }
+                }
+            },
+            patch: {
+                tags: ["Exercícios"],
+                summary: "Atualizar exercício parcialmente",
+                description: "Atualiza somente os campos enviados. Requer JWT e permissão sobre o exercício.",
+                security: [{ bearerAuth: [] }],
+                parameters: [
+                    {
+                        name: "id",
+                        in: "path",
+                        required: true,
+                        schema: { type: "string", example: "1" }
+                    }
+                ],
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            schema: { $ref: "#/components/schemas/ExercicioAtualizacao" },
+                            example: { repetitions: 15, weight: 22.5 }
+                        }
+                    }
+                },
+                responses: {
+                    "200": {
+                        description: "Exercício atualizado",
+                        content: {
+                            "application/json": {
+                                schema: { $ref: "#/components/schemas/Exercicio" }
+                            }
+                        }
+                    },
+                    "400": { description: "Nenhum campo válido informado" },
+                    "401": { $ref: "#/components/responses/Unauthorized" },
+                    "403": { description: "Usuário sem permissão para alterar este exercício" },
+                    "404": { description: "Exercício ou aluno não encontrado" }
+                }
+            },
+            delete: {
+                tags: ["Exercícios"],
+                summary: "Excluir exercício",
+                description: "Remove um exercício. Requer JWT e permissão sobre o exercício.",
+                security: [{ bearerAuth: [] }],
+                parameters: [
+                    {
+                        name: "id",
+                        in: "path",
+                        required: true,
+                        schema: { type: "string", example: "1" }
+                    }
+                ],
+                responses: {
+                    "200": { description: "Exercício excluído com sucesso" },
+                    "401": { $ref: "#/components/responses/Unauthorized" },
+                    "403": { description: "Usuário sem permissão para excluir este exercício" },
+                    "404": { description: "Exercício não encontrado" }
+                }
+            }
+        },
+
+        "/register": {
+            post: {
+                tags: ["Autenticação"],
+                summary: "Cadastrar usuário",
+                description: "Cria uma conta de usuário. A senha é armazenada com hash.",
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            schema: { $ref: "#/components/schemas/RegisterInput" },
+                            example: {
+                                nome: "Maria Eduarda",
+                                email: "maria@moveplus.com",
+                                senha: "senha123"
+                            }
+                        }
+                    }
+                },
+                responses: {
+                    "201": {
+                        description: "Usuário cadastrado com sucesso",
+                        content: {
+                            "application/json": {
+                                schema: { $ref: "#/components/schemas/UsuarioPublico" }
+                            }
+                        }
+                    },
+                    "400": { description: "Dados inválidos ou e-mail já cadastrado" },
+                    "500": { description: "Erro interno do servidor" }
+                }
+            }
+        },
+
+        "/login": {
+            post: {
+                tags: ["Autenticação"],
+                summary: "Realizar login",
+                description: "Valida e-mail e senha e retorna um token JWT com validade de um dia.",
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            schema: { $ref: "#/components/schemas/LoginInput" },
+                            example: {
+                                email: "maria@moveplus.com",
+                                senha: "senha123"
+                            }
+                        }
+                    }
+                },
+                responses: {
+                    "200": {
+                        description: "Login realizado com sucesso",
+                        content: {
+                            "application/json": {
+                                schema: { $ref: "#/components/schemas/LoginResponse" }
+                            }
+                        }
+                    },
+                    "400": { description: "Dados ausentes ou e-mail inválido" },
+                    "401": { description: "E-mail ou senha inválidos" },
+                    "500": { description: "JWT_SECRET não configurado ou erro interno" }
+                }
+            }
+        },
     },
 
     components: {
+        securitySchemes: {
+            bearerAuth: {
+                type: "http",
+                scheme: "bearer",
+                bearerFormat: "JWT",
+                description: "Informe o token JWT retornado pelo endpoint /login."
+            }
+        },
+
+        responses: {
+            Unauthorized: {
+                description: "Token de autenticação ausente, inválido ou expirado."
+            }
+        },
+
         schemas: {
+            Aluno: {
+                type: "object",
+                properties: {
+                    id: { type: "integer", example: 1 },
+                    name: { type: "string", example: "Maria Eduarda" }
+                }
+            },
+
+            AlunoInput: {
+                type: "object",
+                required: ["name"],
+                properties: {
+                    name: { type: "string", minLength: 3, example: "Maria Eduarda" }
+                }
+            },
+
+            Exercicio: {
+                type: "object",
+                properties: {
+                    id: { type: "integer", example: 1 },
+                    alunoId: { type: "integer", example: 1 },
+                    name: { type: "string", example: "Supino reto" },
+                    muscleGroup: { type: "string", example: "Peitoral" },
+                    date: { type: "string", format: "date-time", example: "2026-12-18T10:00:00.000Z" },
+                    sets: { type: "integer", example: 3 },
+                    repetitions: { type: "integer", example: 12 },
+                    weight: { type: "number", example: 20 },
+                    notes: { type: "string", example: "Execução controlada" }
+                }
+            },
+
+            ExercicioInput: {
+                type: "object",
+                required: ["alunoId", "name", "muscleGroup", "sets", "repetitions"],
+                properties: {
+                    alunoId: { type: "integer", minimum: 1, example: 1 },
+                    name: { type: "string", minLength: 1, example: "Supino reto" },
+                    muscleGroup: { type: "string", minLength: 1, example: "Peitoral" },
+                    date: { type: "string", format: "date-time", example: "2026-12-18T10:00:00.000Z" },
+                    sets: { type: "integer", minimum: 1, example: 3 },
+                    repetitions: { type: "integer", minimum: 1, example: 12 },
+                    weight: { type: "number", minimum: 0, example: 20 },
+                    notes: { type: "string", example: "Execução controlada" }
+                }
+            },
+
+            ExercicioAtualizacao: {
+                type: "object",
+                minProperties: 1,
+                properties: {
+                    alunoId: { type: "integer", minimum: 1, example: 1 },
+                    name: { type: "string", minLength: 1, example: "Supino inclinado" },
+                    muscleGroup: { type: "string", minLength: 1, example: "Peitoral" },
+                    date: { type: "string", format: "date-time" },
+                    sets: { type: "integer", minimum: 1, example: 4 },
+                    repetitions: { type: "integer", minimum: 1, example: 15 },
+                    weight: { type: "number", minimum: 0, example: 22.5 },
+                    notes: { type: "string", example: "Aumentar carga gradualmente" }
+                }
+            },
+
+            RegisterInput: {
+                type: "object",
+                required: ["nome", "email", "senha"],
+                properties: {
+                    nome: { type: "string", minLength: 1, example: "Maria Eduarda" },
+                    email: { type: "string", format: "email", example: "maria@moveplus.com" },
+                    senha: { type: "string", minLength: 6, example: "senha123" }
+                }
+            },
+
+            LoginInput: {
+                type: "object",
+                required: ["email", "senha"],
+                properties: {
+                    email: { type: "string", format: "email", example: "maria@moveplus.com" },
+                    senha: { type: "string", minLength: 1, example: "senha123" }
+                }
+            },
+
+            UsuarioPublico: {
+                type: "object",
+                properties: {
+                    message: { type: "string", example: "Usuário cadastrado com sucesso." },
+                    usuario: {
+                        type: "object",
+                        properties: {
+                            id: { type: "string", example: "usuario-id" },
+                            nome: { type: "string", example: "Maria Eduarda" },
+                            email: { type: "string", format: "email", example: "maria@moveplus.com" }
+                        }
+                    }
+                }
+            },
+
+            LoginResponse: {
+                type: "object",
+                properties: {
+                    message: { type: "string", example: "Login realizado com sucesso." },
+                    usuario: {
+                        type: "object",
+                        properties: {
+                            id: { type: "string", example: "usuario-id" },
+                            nome: { type: "string", example: "Maria Eduarda" },
+                            email: { type: "string", format: "email", example: "maria@moveplus.com" }
+                        }
+                    },
+                    token: { type: "string", example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." }
+                }
+            },
+
             Academia: {
                 type: "object",
                 properties: {
