@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { Play, CheckCircle2, Dumbbell } from "lucide-react";
 import { api, ApiError } from "../api/client";
 import type { Exercicio, Treino as TreinoTipo } from "../api/types";
 import Topo from "../components/Topo";
 import NavInferior from "../components/NavInferior";
+import IconeGlitch from "../components/IconeGlitch";
 
 interface ExercicioSelecionado {
     exercicioId: number;
@@ -156,6 +158,7 @@ export default function Treino() {
                                                 style={{ marginTop: 10, width: "100%" }}
                                                 onClick={() => iniciarItem(item.id)}
                                             >
+                                                <IconeGlitch icon={Play} tamanho={16} />
                                                 Iniciar exercício
                                             </button>
                                         )}
@@ -166,6 +169,7 @@ export default function Treino() {
                                                 style={{ marginTop: 10, width: "100%" }}
                                                 onClick={() => finalizarItem(item.id)}
                                             >
+                                                <IconeGlitch icon={CheckCircle2} tamanho={16} />
                                                 Finalizar exercício
                                             </button>
                                         )}
@@ -176,6 +180,7 @@ export default function Treino() {
                     )}
 
                     <button className="botao botao-fantasma" onClick={() => navigate("/treino")}>
+                        <IconeGlitch icon={Dumbbell} tamanho={16} />
                         Iniciar outro treino
                     </button>
                 </div>
@@ -245,6 +250,7 @@ export default function Treino() {
                     onClick={criarTreino}
                     disabled={enviando}
                 >
+                    <IconeGlitch icon={Play} tamanho={16} />
                     {enviando ? "Iniciando..." : "Iniciar treino"}
                 </button>
             </div>

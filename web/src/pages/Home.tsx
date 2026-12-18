@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Zap, LogOut } from "lucide-react";
 import { api } from "../api/client";
 import type { Treino } from "../api/types";
 import { useAuth } from "../context/AuthContext";
 import Topo from "../components/Topo";
 import NavInferior from "../components/NavInferior";
+import IconeGlitch from "../components/IconeGlitch";
 
 interface ExercicioRecente {
     nome: string;
@@ -72,6 +74,7 @@ export default function Home() {
                         style={{ marginTop: 10 }}
                         onClick={() => navigate(treinoEmAndamento ? `/treino/${treinoEmAndamento.id}` : "/treino")}
                     >
+                        <IconeGlitch icon={Zap} tamanho={16} />
                         {treinoEmAndamento ? "Continuar treino" : "Iniciar treino"}
                     </button>
                 </div>
@@ -103,6 +106,7 @@ export default function Home() {
                 </div>
 
                 <button className="botao botao-fantasma" onClick={sair}>
+                    <IconeGlitch icon={LogOut} tamanho={16} />
                     Sair da conta
                 </button>
             </div>

@@ -78,8 +78,13 @@ export default function Assinatura() {
                             {assinaturaAtiva.academia?.name ?? "Academia"} · {assinaturaAtiva.tipoPlano}
                         </p>
                         <button
-                            className="botao botao-fantasma"
-                            style={{ marginTop: 10, borderColor: "rgba(255,255,255,0.4)", color: "#fff" }}
+                            className="botao"
+                            style={{
+                                marginTop: 10,
+                                background: "rgba(2, 16, 25, 0.16)",
+                                boxShadow: "inset 0 0 0 1px rgba(2, 16, 25, 0.45)",
+                                color: "var(--cor-texto-invertido)"
+                            }}
                             onClick={() => cancelar(assinaturaAtiva.id)}
                         >
                             Cancelar assinatura

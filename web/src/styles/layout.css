@@ -78,12 +78,13 @@
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    text-shadow: 0 0 14px var(--cor-primaria-fraca);
+    color: var(--cor-primaria-forte);
+    text-shadow: 0 0 10px var(--cor-primaria), 0 0 26px rgba(0, 212, 255, 0.55);
 }
 
 .marca-nome span {
     color: var(--cor-sucesso);
-    text-shadow: 0 0 14px var(--cor-sucesso-fraca);
+    text-shadow: 0 0 10px var(--cor-sucesso), 0 0 26px rgba(43, 255, 140, 0.55);
 }
 
 .marca-sub {
@@ -128,8 +129,15 @@
 }
 
 .cartao-destaque {
-    background: linear-gradient(135deg, rgba(0, 212, 255, 0.22), rgba(43, 255, 140, 0.14));
-    color: var(--cor-texto);
+    background: linear-gradient(
+        120deg,
+        #00c3ff 0%,
+        #00c3ff 44%,
+        #1be37f 56%,
+        #1be37f 100%
+    );
+    color: var(--cor-texto-invertido);
+    filter: drop-shadow(0 0 18px rgba(0, 212, 255, 0.4)) drop-shadow(0 0 18px rgba(43, 255, 140, 0.25));
 }
 
 .rotulo {
@@ -142,7 +150,7 @@
 }
 
 .rotulo-claro {
-    color: var(--cor-primaria-forte);
+    color: rgba(2, 16, 25, 0.72);
 }
 
 .campo {
@@ -195,15 +203,15 @@
 }
 
 .botao-primario {
-    background: var(--cor-primaria);
+    background: linear-gradient(100deg, #00e5ff 0%, #00e5ff 50%, #00a0ff 50%, #00a0ff 100%);
     color: var(--cor-texto-invertido);
-    filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.45));
+    filter: drop-shadow(0 0 14px rgba(0, 212, 255, 0.55));
 }
 
 .botao-sucesso {
-    background: var(--cor-sucesso);
+    background: linear-gradient(100deg, #4dff9f 0%, #4dff9f 50%, #11d66b 50%, #11d66b 100%);
     color: var(--cor-texto-invertido);
-    filter: drop-shadow(0 0 10px rgba(43, 255, 140, 0.45));
+    filter: drop-shadow(0 0 14px rgba(43, 255, 140, 0.55));
 }
 
 .botao-fantasma {
@@ -400,7 +408,7 @@
 
 .nav-item.ativo {
     color: var(--cor-primaria);
-    text-shadow: 0 0 8px rgba(0, 212, 255, 0.6);
+    filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.8));
 }
 
 .carregando {

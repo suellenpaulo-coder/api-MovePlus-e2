@@ -1,9 +1,11 @@
 import { useLocation, useNavigate } from "react-router-dom";
+import { Home, Dumbbell, Tag } from "lucide-react";
+import IconeGlitch from "./IconeGlitch";
 
 const ABAS = [
-    { caminho: "/", icone: "🏠", rotulo: "Home" },
-    { caminho: "/treino", icone: "💪", rotulo: "Treino" },
-    { caminho: "/assinatura", icone: "🏷️", rotulo: "Plano" }
+    { caminho: "/", icone: Home, rotulo: "Home" },
+    { caminho: "/treino", icone: Dumbbell, rotulo: "Treino" },
+    { caminho: "/assinatura", icone: Tag, rotulo: "Plano" }
 ];
 
 export default function NavInferior() {
@@ -18,7 +20,9 @@ export default function NavInferior() {
                     className={`nav-item ${localizacao.pathname === aba.caminho ? "ativo" : ""}`}
                     onClick={() => navigate(aba.caminho)}
                 >
-                    <span className="icone">{aba.icone}</span>
+                    <span className="icone">
+                        <IconeGlitch icon={aba.icone} tamanho={20} />
+                    </span>
                     {aba.rotulo}
                 </button>
             ))}
