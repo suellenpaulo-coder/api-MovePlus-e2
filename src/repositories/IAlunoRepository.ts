@@ -8,6 +8,7 @@ export interface AlunoDTO {
 export interface FiltroAlunoDTO {
     id?: number;
     name?: string;
+    usuarioId?: string;
 }
 
 export interface IAlunoRepository {

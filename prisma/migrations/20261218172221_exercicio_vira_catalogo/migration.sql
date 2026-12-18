@@ -1,0 +1,21 @@
+-- REMOVE AS POLICIES DE RLS ANTIGAS: EXERCICIO DEIXA DE SER UM RECURSO COM DONO
+-- (OS DADOS DE EXECUÇÃO/PROPRIEDADE AGORA VIVEM EM TREINO/ITEMTREINO)
+DROP POLICY IF EXISTS exercicio_select ON "Exercicio";
+DROP POLICY IF EXISTS exercicio_insert ON "Exercicio";
+DROP POLICY IF EXISTS exercicio_update ON "Exercicio";
+DROP POLICY IF EXISTS exercicio_delete ON "Exercicio";
+
+ALTER TABLE "Exercicio" NO FORCE ROW LEVEL SECURITY;
+ALTER TABLE "Exercicio" DISABLE ROW LEVEL SECURITY;
+
+-- DropForeignKey
+ALTER TABLE "Exercicio" DROP CONSTRAINT "Exercicio_userId_fkey";
+
+-- AlterTable
+ALTER TABLE "Exercicio" DROP COLUMN "alunoId",
+DROP COLUMN "date",
+DROP COLUMN "notes",
+DROP COLUMN "repetitions",
+DROP COLUMN "sets",
+DROP COLUMN "userId",
+DROP COLUMN "weight";

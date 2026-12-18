@@ -1,16 +1,12 @@
 import mongoose, { Schema, type InferSchemaType } from "mongoose";
 import { proximoId } from "./counter.js";
 
-// DEFINIÇÃO DO SCHEMA MAPEANDO OS CAMPOS
+// CATÁLOGO DE TIPOS DE EXERCÍCIO (COMPARTILHADO, SEM DONO)
 const exercicioSchema = new Schema(
     {
         id: {
             type: Number,
             unique: true
-        },
-        alunoId: {
-            type: Number,
-            required: true
         },
         name: {
             type: String,
@@ -21,36 +17,6 @@ const exercicioSchema = new Schema(
             type: String,
             required: true,
             trim: true
-        },
-        date: {
-            type: Date,
-            required: true,
-            default: Date.now
-        },
-        sets: {
-            type: Number,
-            required: true,
-            min: 1
-        },
-        repetitions: {
-            type: Number,
-            required: true,
-            min: 1
-        },
-        weight: {
-            type: Number,
-            required: false,
-            min: 0
-        },
-        notes: {
-            type: String,
-            required: false,
-            trim: true
-        },
-        // DONO DO EXERCÍCIO (ID DO USUÁRIO AUTENTICADO QUE O CADASTROU)
-        userId: {
-            type: String,
-            required: false
         }
     },
     {

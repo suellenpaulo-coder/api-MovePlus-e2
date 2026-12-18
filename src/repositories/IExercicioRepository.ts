@@ -1,19 +1,12 @@
 
+// CATÁLOGO DE TIPOS DE EXERCÍCIO (COMPARTILHADO, SEM DONO)
 export interface ExercicioDTO {
     id?: number;
-    alunoId: number;
     name: string;
     muscleGroup: string;
-    date: Date;
-    sets: number;
-    repetitions: number;
-    weight?: number;
-    notes?: string;
-    userId?: string;
 }
 
 export interface FiltroExercicioDTO {
-    alunoId?: number;
     name?: string;
     muscleGroup?: string;
 }

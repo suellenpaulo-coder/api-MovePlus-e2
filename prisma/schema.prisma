@@ -27,6 +27,8 @@ model Academia {
 
   usuarioId String
   usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  assinaturas Assinatura[]
 }
 
 model Aluno {
@@ -37,33 +39,78 @@ model Aluno {
 
   usuarioId String  @unique
   usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  treinos Treino[]
 }
 
+// CATÁLOGO DE TIPOS DE EXERCÍCIO (COMPARTILHADO, SEM DONO)
 model Exercicio {
   id          Int      @id @default(autoincrement())
-  alunoId     Int
   name        String
   muscleGroup String
-  date        DateTime @default(now())
-  sets        Int
-  repetitions Int
-  weight      Float?
-  notes       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  userId String? @default(dbgenerated("NULLIF(current_setting('app.current_user_id', true), '')"))
-  user   Usuario? @relation(fields: [userId], references: [id], onDelete: Cascade)
+  itensTreino ItemTreino[]
+}
+
+// SESSÃO DE TREINO DE UM ALUNO
+model Treino {
+  id           Int       @id @default(autoincrement())
+  alunoId      Int
+  aluno        Aluno     @relation(fields: [alunoId], references: [id], onDelete: Cascade)
+  usuarioId    String
+  usuario      Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  iniciadoEm   DateTime  @default(now())
+  finalizadoEm DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  itens ItemTreino[]
+}
+
+// UM EXERCÍCIO DO CATÁLOGO ESCOLHIDO DENTRO DE UM TREINO, COM STATUS
+// (SEM INICIADOEM = PENDENTE; COM INICIADOEM E SEM FINALIZADOEM = EM ANDAMENTO; COM AMBOS = CONCLUÍDO)
+model ItemTreino {
+  id           Int       @id @default(autoincrement())
+  treinoId     Int
+  treino       Treino    @relation(fields: [treinoId], references: [id], onDelete: Cascade)
+  exercicioId  Int
+  exercicio    Exercicio @relation(fields: [exercicioId], references: [id])
+  sets         Int
+  repetitions  Int
+  weight       Float?
+  notes        String?
+  iniciadoEm   DateTime?
+  finalizadoEm DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+// ASSINATURA DE UM USUÁRIO A UM PLANO DE UMA ACADEMIA
+model Assinatura {
+  id         Int       @id @default(autoincrement())
+  usuarioId  String
+  usuario    Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  academiaId Int
+  academia   Academia  @relation(fields: [academiaId], references: [id], onDelete: Cascade)
+  tipoPlano  String
+  dataInicio DateTime  @default(now())
+  dataFim    DateTime?
+  ativa      Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
 }
 
 model Usuario {
-  id         String      @id @default(uuid())
-  nome       String
-  email      String      @unique
-  senha      String
-  createdAt  DateTime    @default(now())
-  updatedAt  DateTime    @updatedAt
-  exercicios Exercicio[]
-  academias  Academia[]
-  aluno      Aluno?
+  id          String       @id @default(uuid())
+  nome        String
+  email       String       @unique
+  senha       String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  academias   Academia[]
+  aluno       Aluno?
+  treinos     Treino[]
+  assinaturas Assinatura[]
 }
